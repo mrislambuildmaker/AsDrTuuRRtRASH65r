@@ -1,5 +1,12 @@
 # Crash Game Project Roadmap
 
+> ## 🔴 MOST IMPORTANT — OWNER'S STRICT RULES
+> 1. **Supabase logs and log queries:** Do not run, request, execute, or inspect any Supabase log query, log search, or log collection without the owner's explicit, task-specific permission. Do not save, store, collect, or retain logs unless the owner explicitly authorizes it.
+> 2. **No unnecessary database tables:** Never create unnecessary tables. Create a table only when the owner explicitly requests/approves that specific table and its purpose.
+> 3. **Follow the owner's instructions exactly:** Work only in the way the owner specifies. Do not add unsolicited suggestions, recommendations, or alternative approaches.
+>
+> These are top-priority rules and apply to every project stage and every person/tool working on the project. Explicit permission for one log query or one table does not authorize another.
+
 ## Project Rules — Must Be Followed
 
 These rules are mandatory for every project task. They remain in force unless the project owner explicitly changes them.
