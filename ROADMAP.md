@@ -13,9 +13,13 @@ These rules are mandatory for every project task. They remain in force unless th
 7. **Deployment target:** Use GitHub Pages. Only the main project is to be deployed. Do not deploy previews, sub-projects, or alternate branches.
 8. **Backend platform:** Use the Supabase project selected by the owner.
 9. **Step-by-step workflow:** Work in the order listed below. Do not skip ahead without the owner's explicit instruction.
-10. **Game engine last:** Do not implement game-engine functions until all preceding project stages are completed and the owner explicitly authorizes the game-engine stage.
+10. **Game engine starts only after the owner declares the site work finished:** Do not implement game-engine functions until the owner explicitly says the site's work is finished and separately authorizes starting the game-engine stage.
 11. **Database and SQL:** Do not run SQL, migrations, schema changes, or other database mutations without explicit, task-specific permission.
 12. **No unapproved actions:** Do not commit, push, deploy, install, configure, or change project settings without explicit permission for that action.
+13. **Supabase key secrecy:** No Supabase project key or secret may be committed to GitHub or placed in frontend/client-side code. Do not expose secret/service-role keys in browser bundles, public environment variables, source files, or client configuration. Keep any required secrets only in an appropriately secured server-side environment, and only configure them with explicit owner authorization.
+14. **Document every step:** Work step by step and record each authorized task's scope, inspected/changed resources, and verification outcome in this roadmap. Do not mark work complete unless it has actually been completed and verified.
+15. **Admin panel in parallel sequence:** Develop the required admin panel progressively alongside the corresponding website stages, maintaining the same project sequence. Do not defer all admin-panel work until after the website, and do not jump ahead; each admin feature requires its own explicit approval.
+16. **No assumptions about authorization:** A general project instruction does not authorize a specific code, database, secret, or deployment change. Obtain permission for each concrete task.
 
 ## Project Setup
 
@@ -29,28 +33,30 @@ These rules are mandatory for every project task. They remain in force unless th
 
 ## Ordered Development Roadmap
 
-All stages begin as **Not started**. A stage may be marked complete only after its authorized work is performed and verified.
+All stages begin as **Not started**. A stage may be marked complete only after its authorized work is performed and verified. Admin-panel work is included progressively in the corresponding stages.
 
 | Step | Stage | Scope | Status |
 |---:|---|---|---|
 | 1 | Repository and project baseline | Inspect repository, confirm main branch, document the agreed project structure and baseline. | In progress |
-| 2 | Supabase project baseline | Confirm the selected Supabase project and inspect relevant existing configuration only when authorized. | Not started |
+| 2 | Supabase project baseline | Confirm the selected Supabase project and inspect relevant existing configuration only when authorized; do not expose or place keys in GitHub/frontend code. | Not started |
 | 3 | Next.js foundation | Establish the approved Next.js setup and `app/` foundation. | Not started |
-| 4 | Application structure | Add only owner-approved folders, files, shared components, types, and utilities. | Not started |
+| 4 | Application and admin foundations | Add only owner-approved website and admin-panel folders, files, shared components, types, and utilities. | Not started |
 | 5 | Crash game visual design | Build and verify the requested game interface without implementing game-engine behavior. | Not started |
-| 6 | Supporting UI | Build owner-approved interface elements such as history, leaderboard, settings, and responsive layouts. | Not started |
-| 7 | Supabase integration | Connect only the approved frontend/backend features while preserving existing data and behavior. | Not started |
-| 8 | Game engine | Implement game-engine functions only after steps 1–7 are completed and the owner gives explicit approval. | Locked — do not start early |
-| 9 | Testing and verification | Test the authorized implementation and report results without unapproved changes. | Not started |
-| 10 | Main-project deployment | Deploy only the approved main project from `main` to GitHub Pages after explicit deployment approval. | Not started |
+| 6 | Supporting website and admin UI | Progressively build owner-approved website and corresponding admin-panel UI/features in sequence, including history, leaderboard, settings, and responsive layouts as requested. | Not started |
+| 7 | Supabase integration for site and admin | Connect only approved frontend/server/admin features while preserving existing data and behavior and keeping secrets server-side. | Not started |
+| 8 | Site completion checkpoint | Complete and verify the website and its required admin-panel work; wait for the owner to explicitly declare the site work finished. | Not started |
+| 9 | Game engine | Locked until the owner says the site work is finished and explicitly authorizes this stage. | Locked — do not start early |
+| 10 | Testing and verification | Test the authorized implementation and report results without unapproved changes. | Not started |
+| 11 | Main-project deployment | Deploy only the approved main project from `main` to GitHub Pages after explicit deployment approval. | Not started |
 
 ## Current Baseline
 
-- The connected GitHub repository currently contains `README.md` at its root.
+- The connected GitHub repository currently contains `README.md` and `ROADMAP.md` at its root.
 - The repository default branch is `main`.
 - The selected Supabase project is `AsDrTuuRRtRASH65r` (`yhhzvsnkqzlbaimquhnk`) and was reported as `ACTIVE_HEALTHY` during the initial connection check.
 - No application structure, database schema, or game-engine implementation is assumed to exist.
 - The final Next.js project structure must be inspected and agreed before files are added.
+- Supabase keys have not been added to GitHub or frontend code as part of this roadmap update.
 
 ## Task Completion Record
 
