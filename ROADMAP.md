@@ -86,7 +86,7 @@ Do not store unrelated logs, queries, or unnecessary operational details.
 - **Updated:** `README.md` with project setup, commands, and workflow information.
 - **Workflow scope:** Validation only (ESLint and TypeScript checks). No deployment workflow or deployment action was created.
 - **Supabase/database:** No Supabase access, log query, SQL, table creation, or database operation was performed.
-- **Verification:** GitHub root listing confirms the created root files. GitHub Actions run result is to be checked; no successful CI result is claimed until confirmed.
+- **Verification:** GitHub root listing confirms the created root files. The first GitHub Actions validation attempt failed during the Node.js setup step; the workflow was updated to remove its npm cache setting while no lockfile exists. A successful run of the corrected workflow has not yet been confirmed.
 - **Application code:** No `app/` pages, game UI, admin UI, or game-engine code was created in this task.
 
 ## Change Control
