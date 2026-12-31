@@ -44,9 +44,9 @@ All stages begin as **Not started**. A stage may be marked complete only after i
 
 | Step | Stage | Scope | Status |
 |---:|---|---|---|
-| 1 | Repository and project baseline | Inspect repository, confirm main branch, document the agreed project structure and baseline. | In progress |
+| 1 | Repository and project baseline | Inspect repository, confirm main branch, document the agreed project structure and baseline. | Complete |
 | 2 | Supabase project baseline | Confirm the selected Supabase project and inspect relevant existing configuration only when authorized; do not expose or place keys in GitHub/frontend code. | Not started |
-| 3 | Next.js foundation | Establish the approved Next.js setup and `app/` foundation. | Not started |
+| 3 | Next.js foundation | Establish the approved Next.js setup and `app/` foundation. | In progress — root configuration completed; `app/` foundation remains |
 | 4 | Application and admin foundations | Add only owner-approved website and admin-panel folders, files, shared components, types, and utilities. | Not started |
 | 5 | Crash game visual design | Build and verify the requested game interface without implementing game-engine behavior. | Not started |
 | 6 | Supporting website and admin UI | Progressively build owner-approved website and corresponding admin-panel UI/features in sequence, including history, leaderboard, settings, and responsive layouts as requested. | Not started |
@@ -58,10 +58,10 @@ All stages begin as **Not started**. A stage may be marked complete only after i
 
 ## Current Baseline
 
-- The connected GitHub repository currently contains `README.md` and `ROADMAP.md` at its root.
+- Root configuration now includes `package.json`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.gitignore`, `.nvmrc`, and `.github/workflows/validate.yml`; `README.md` documents the project setup.
 - The repository default branch is `main`.
 - The selected Supabase project is `AsDrTuuRRtRASH65r` (`yhhzvsnkqzlbaimquhnk`) and was reported as `ACTIVE_HEALTHY` during the initial connection check.
-- No application structure, database schema, or game-engine implementation is assumed to exist.
+- The `app/` application structure, database schema, and game-engine implementation are not yet established by this task.
 - The final Next.js project structure must be inspected and agreed before files are added.
 - Supabase keys have not been added to GitHub or frontend code as part of this roadmap update.
 
@@ -76,6 +76,18 @@ For each authorized task, record:
 - Commit reference, if a commit was explicitly authorized
 
 Do not store unrelated logs, queries, or unnecessary operational details.
+
+
+## Authorized Task Record — 2027-01-01
+
+- **Requested task:** Complete the necessary main-root project configuration files and establish the GitHub Actions workflow.
+- **Inspected:** `ROADMAP.md`, root directory listing on `main`, and existing `README.md`.
+- **Created:** `package.json`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.gitignore`, `.nvmrc`, and `.github/workflows/validate.yml`.
+- **Updated:** `README.md` with project setup, commands, and workflow information.
+- **Workflow scope:** Validation only (ESLint and TypeScript checks). No deployment workflow or deployment action was created.
+- **Supabase/database:** No Supabase access, log query, SQL, table creation, or database operation was performed.
+- **Verification:** GitHub root listing confirms the created root files. GitHub Actions run result is to be checked; no successful CI result is claimed until confirmed.
+- **Application code:** No `app/` pages, game UI, admin UI, or game-engine code was created in this task.
 
 ## Change Control
 
