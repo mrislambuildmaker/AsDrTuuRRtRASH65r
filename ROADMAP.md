@@ -154,3 +154,13 @@ Any exception to these rules or any change in development order requires the own
 - **Changed:** The two game UI components, the history renderer's display limits (six latest items), and the history stylesheet (normal font weight, 10% smaller pill typography/padding, SVG chevron with open-state rotation, and a close-only popover header).
 - **Preservation:** Full-history rendering, stored game history, multiplier tier colors, game engine, APIs, and backend/database resources were not changed.
 - **Verification:** Source files were updated on `main`; post-update reread/automated source checks pending. No build, browser visual test, SQL, or Supabase operation performed.
+
+
+## Authorized Task Record — 2027-01-02 (History strip and expanded results layout)
+
+- **Requested task:** Ensure all six latest results fit visibly in the compact top strip; make the expanded results card flatter by removing unnecessary header/spacing; remove its close button; show the latest 27 results when the arrow is opened.
+- **Inspected:** Current `ROADMAP.md`, `components/game/HistoryBar.tsx`, `components/game/RecentResultsPopover.tsx`, `lib/game/history.ts`, and `styles/history.css`.
+- **Changed:** `styles/history.css` — made the six top-strip pills share the available width with compact gaps and smaller in-strip typography; reduced expanded panel padding and removed unnecessary header spacing; enabled vertical scrolling if the expanded content exceeds its available height. `components/game/RecentResultsPopover.tsx` — removed the close button/header. `lib/game/history.ts` — expanded popover result limit from six to the latest 27; top strip remains limited to six.
+- **Preservation:** Existing arrow toggle, six-result top strip data limit, full-history rendering, game state, multiplier tiers, game engine, APIs, and backend/database resources were not changed.
+- **Verification:** Updated files reread from `main`; source checks confirm six-result strip, 27-result popover, and absence of the close control/header. No build or browser visual test performed.
+- **Commits:** `c442967a107a60434b1049f63676317b932ecf23` (`lib/game/history.ts`); `470a7a976d8bc7f80d696cde619e72da7a8c26d4` (`components/game/RecentResultsPopover.tsx`); `2aeb7fa83086c490b9540829d56040d5bec35c89` (`styles/history.css`).
