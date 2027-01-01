@@ -278,3 +278,14 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** No Header content, layout, Liquid Waves, Result/Stage, controls, game logic, backend, database, SQL, Supabase, logs, or deployment resources were changed.
 - **Verification:** Exact CSS block matched before replacement; post-update fetch and source verification performed. No build or browser visual test performed.
 - **Commit:** 488aadb601a64ce20e7540fb8579da25ea5c8cda.
+
+
+## Authorized Task Record — 2027-01-02 (Stage theme labels and Slot bet amount formatting)
+
+- **Requested task:** Reduce the Rays, Aurora, and Glacier labels by 50%; replace Slot 1/2 idle action text PLAY with BET; display fixed bet amounts with two decimal places (for example, 1.00 BDT).
+- **Authorization:** Owner explicitly approved implementation.
+- **Inspected:** Current roadmap and exact `styles/game-stage.css`, `components/game/ControlPanel.tsx`, and `lib/game/panels.ts` on `main`.
+- **Changed:** `styles/game-stage.css` — reduced the three stage selector labels from 0.66rem to 0.33rem. `components/game/ControlPanel.tsx` — changed the initial Slot action label to BET, formatted quick-amount labels to two decimals, and set the initial amount display to 1.00. `lib/game/panels.ts` — changed the idle action label to BET and formatted the idle bet amount and stepper-selected amount to two decimals.
+- **Preservation:** Stage selector positions and handlers, queued/cashout/auto action labels, bet validation, calculations, and game logic remain unchanged. No SQL, Supabase, logs, database, or deployment operation performed.
+- **Verification:** Re-fetched all three changed files from `main`; source checks passed for the 50% label size reduction, BET labels, and two-decimal amount formatting. No build or browser visual test performed.
+- **Commits:** `27643961ac38dc2b15d583b94d4ad998fbb0eda2` (`styles/game-stage.css`); `9a021cc25edcafef89de20d3f937617ac96154cc` (`components/game/ControlPanel.tsx`); `a6d398c2f27491f683c245ad1a9ef34484c1c718` (`lib/game/panels.ts`).
