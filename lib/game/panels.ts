@@ -25,19 +25,19 @@ export function updatePanelUI(idx: number) {
     if (p.auto.enabled) {
       btn.classList.add("auto-running");
       label.textContent = "STOP AUTO";
-      sub.textContent = `${p.auto.currentAmount.toFixed(2)} PTS`;
+      sub.textContent = `${p.auto.currentAmount.toFixed(2)} BDT`;
     } else {
       label.textContent = "PLAY";
-      sub.textContent = `${inputVal} PTS`;
+      sub.textContent = `${inputVal} BDT`;
     }
   } else if (p.state === "queued") {
     btn.classList.add("waiting");
     label.textContent = "CANCEL";
-    sub.textContent = `${p.stake.toFixed(2)} PTS`;
+    sub.textContent = `${p.stake.toFixed(2)} BDT`;
   } else {
     btn.classList.add("cashout");
     label.textContent = "CLAIM";
-    sub.textContent = `${(p.stake * game.multiplier).toFixed(2)} PTS`;
+    sub.textContent = `${(p.stake * game.multiplier).toFixed(2)} BDT`;
   }
 }
 
@@ -61,7 +61,7 @@ export function claimActivePanel(idx: number, claimMulti: number, isAutoClaim = 
   updatePointsDisplay();
   p.state = "idle";
   playTone(880, "triangle", 0.25, 0.12);
-  showToast(`${isAutoClaim ? "Auto " : ""}Secured ${reward.toFixed(2)} PTS at ${claimMulti.toFixed(2)}x!`);
+  showToast(`${isAutoClaim ? "Auto " : ""}Secured ${reward.toFixed(2)} BDT at ${claimMulti.toFixed(2)}x!`);
   recordLog(p.stake, claimMulti, true, reward);
   applyAutoStrategy(idx, true, reward - p.stake);
   updatePanelUI(idx);
@@ -73,19 +73,19 @@ export function handlePanelAction(idx: number) {
   const inputVal = parseFloat(input(`entryInput${idx}`).value) || 0;
   if (p.auto.enabled && p.state === "idle") { stopAutoBet(idx, "Auto Bet Stopped"); return; }
   if (p.state === "idle") {
-    if (inputVal < MIN_BET) { showToast(`Minimum bet is ${MIN_BET} PTS`); return; }
-    if (inputVal > MAX_BET) { showToast(`Maximum bet is ${MAX_BET} PTS`); return; }
+    if (inputVal < MIN_BET) { showToast(`Minimum bet is ${MIN_BET} BDT`); return; }
+    if (inputVal > MAX_BET) { showToast(`Maximum bet is ${MAX_BET} BDT`); return; }
     if (inputVal > game.points) { showToast("Not enough points!"); return; }
     p.stake = inputVal;
     p.state = "queued";
     playTone(440, "sine", 0.1);
-    showToast(`Bet accepted: ${p.stake.toFixed(2)} PTS`);
+    showToast(`Bet accepted: ${p.stake.toFixed(2)} BDT`);
     if (game.gameState === "WAITING") { game.points -= p.stake; updatePointsDisplay(); }
   } else if (p.state === "queued") {
     if (game.gameState === "WAITING") { game.points += p.stake; updatePointsDisplay(); }
     p.state = "idle";
     playTone(300, "sine", 0.1);
-    showToast(`Bet cancelled: ${p.stake.toFixed(2)} PTS`);
+    showToast(`Bet cancelled: ${p.stake.toFixed(2)} BDT`);
   } else if (game.gameState === "FLYING") {
     claimActivePanel(idx, game.multiplier);
   }
