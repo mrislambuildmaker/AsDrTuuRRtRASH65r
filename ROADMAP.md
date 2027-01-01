@@ -299,3 +299,13 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Slot component structure, amount values and formatting, Manual/Auto Bet controls, button handlers, queued/cashout/auto states, bet validation, game calculations, APIs, and backend/database resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
 - **Verification:** Source-level CSS checks and a post-update reread are required; no build or browser visual test has been run.
 - **Commit:** d26c95417c79ddabba30fa3abb207ee9c621000a.
+
+
+## Authorized Task Record — 2027-01-02 (Menu game rules and responsive info cards)
+
+- **Requested task:** Write accurate game rules for every menu option; format information with highlighted capsule labels and grid cards; match menu/modal button and text sizing to the responsive Home UI.
+- **Authorization:** Owner explicitly approved the described five-file implementation and roadmap record.
+- **Inspected:** Current roadmap; `components/layout/HamburgerMenu.tsx`, `styles/dropdown.css`, `styles/info-modal.css`, `lib/game/ui.ts`, `lib/game/state.ts`, `lib/game/engine.ts`, `lib/game/panels.ts`, `lib/game/autobet.ts`, and `components/modals/AutoBetModal.tsx`.
+- **Changed:** `lib/game/ui.ts` — replaced inaccurate seeded-RNG/house-edge claims and outdated PLAY/points wording with implementation-aligned Fairness, Bet Limit, How To Play, and Terms content. `styles/info-modal.css` — added responsive two-column rule cards, capsule labels, highlighted values, step cards, terms cards, and Home UI-scaled typography. `components/layout/HamburgerMenu.tsx` — added a short Sound description while retaining its existing toggle. `styles/dropdown.css` — styled the Sound description and aligned menu typography with the existing UI scale. `ROADMAP.md` — recorded this authorized task.
+- **Preservation:** Sound toggle handler/state, menu actions, modal open/close behavior, bet/claim logic, crash-point generation, Auto Bet logic, APIs, and backend/database resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Source-level checks and post-update reread performed for all five files. No build or browser visual test performed.
