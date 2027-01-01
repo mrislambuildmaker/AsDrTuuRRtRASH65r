@@ -17,8 +17,8 @@
 
         .tab-view.active { display: flex; }
 
-        /* Let only the game cards use the full available width without outer side gutters. */
+        /* Keep a small 4px outer side gap for the game cards while reducing the original 10px gutter. */
         .tab-view#tab-game {
-            width: calc(100% + 20px);
-            margin-inline: -10px;
+            width: calc(100% + 12px);
+            margin-inline: -6px;
         }
