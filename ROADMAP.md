@@ -187,3 +187,13 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** No SQL, Supabase, database, API, wallet, or deployment operation performed. No unrelated game-engine behavior changed.
 - **Verification:** All six changed files were fetched again from `main`; source checks confirm no remaining PTS labels in those files, BDT labels are present, and `MAX_BET = 10000`. No build or browser interaction test was run.
 - **Commits:** `b56dfd2d5091a8cc1b9565df6f4c9189e47aba37` (`ControlPanel.tsx`); `7d4450b6fa6ae688a88dc25627a3fe8ba0f340b2` (`panels.ts`); `8f26dd58da90a794afe539ee98983f1f587a16bb` (`state.ts`); `d3811ee58035fdddd350e8f7ed6a5cf411454c28` (`autobet.ts`); `1d2a536614840cf0d27409e631be6b0a01114201` (`ui.ts`); `eb528dfa978410ab1f1c9028f2dfe709ffbf12d0` (`AmountField.tsx`).
+
+## Authorized Task Record — 2027-01-02 (Game cards outer side spacing)
+
+- **Requested task:** Remove unnecessary outer left/right empty spacing around the Result Card, Stage, Slot 1, and Slot 2 cards.
+- **Inspected:** Current `ROADMAP.md`; `app/page.tsx`, `components/game/GameTab.tsx`, `components/game/HistoryBar.tsx`, `components/game/RecentResultsPopover.tsx`, `components/game/GameStage.tsx`, `components/game/ControlsGrid.tsx`, `components/game/ControlPanel.tsx`, `styles/layout.css`, `styles/history.css`, `styles/tabs.css`, `styles/base.css`, `styles/control-panel.css`, and `styles/game-stage.css`.
+- **Finding:** The four requested game UI areas share the `.app-container` content gutter of 10px on each side. The individual cards do not need their internal padding changed.
+- **Changed:** `styles/layout.css` only — expanded and offset only `#tab-game` by the existing 10px side gutter, so the game cards use the full available width. Other tabs retain the original container spacing.
+- **Preservation:** Card internals, card heights, gaps, typography, controls, game logic, and other page layouts were not changed. No SQL, Supabase, database, API, wallet, or deployment operation performed.
+- **Verification:** Source inspection confirmed the shared outer gutter and the game-only selector. Post-update source reread pending; no build or browser visual test run.
+- **Commit:** `019b1b0b47d2afc959d2a029a6fcd443aaa6b371` (`styles/layout.css`).
