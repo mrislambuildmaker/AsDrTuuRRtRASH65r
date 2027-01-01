@@ -64,8 +64,23 @@
             white-space: nowrap;
         }
 
-        .score-box span {
+        .score-box #totalPoints {
             color: #4ade80;
+        }
+
+        .score-box .score-currency {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--accent-red);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            line-height: 1;
         }
 
         .sound-btn, .menu-btn, #profileSoundBtn {
