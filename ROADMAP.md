@@ -289,3 +289,13 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Stage selector positions and handlers, queued/cashout/auto action labels, bet validation, calculations, and game logic remain unchanged. No SQL, Supabase, logs, database, or deployment operation performed.
 - **Verification:** Re-fetched all three changed files from `main`; source checks passed for the 50% label size reduction, BET labels, and two-decimal amount formatting. No build or browser visual test performed.
 - **Commits:** `27643961ac38dc2b15d583b94d4ad998fbb0eda2` (`styles/game-stage.css`); `9a021cc25edcafef89de20d3f937617ac96154cc` (`components/game/ControlPanel.tsx`); `a6d398c2f27491f683c245ad1a9ef34484c1c718` (`lib/game/panels.ts`).
+
+
+## Authorized Task Record — 2027-01-02 (Premium Slot card visual refinement)
+
+- **Requested task:** Update Slot 1 and Slot 2 styling to better match the site's Liquid Waves / dark premium game interface, using design judgment.
+- **Inspected:** Current `ROADMAP.md`, `components/game/ControlPanel.tsx`, `components/game/ControlsGrid.tsx`, `styles/control-panel.css`, `lib/game/panels.ts`, and `lib/game/state.ts` on `main`.
+- **Changed:** `styles/control-panel.css` only — refined the Slot card to a dark translucent surface with a subtle border and inset highlight; softened the Manual/Auto Bet switch and amount stepper; restyled quick-amount chips; applied a red gradient to the idle BET button and restrained state-specific gradients for waiting, cashout, and Auto Bet.
+- **Preservation:** Slot component structure, amount values and formatting, Manual/Auto Bet controls, button handlers, queued/cashout/auto states, bet validation, game calculations, APIs, and backend/database resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Source-level CSS checks and a post-update reread are required; no build or browser visual test has been run.
+- **Commit:** d26c95417c79ddabba30fa3abb207ee9c621000a.
