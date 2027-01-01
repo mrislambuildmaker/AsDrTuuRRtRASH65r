@@ -30,6 +30,27 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
+        }
+
+        .menu-item-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .menu-item-copy strong {
+            color: inherit;
+            font-size: var(--menu-item-font);
+            line-height: 1.15;
+        }
+
+        .menu-item-copy small {
+            color: var(--text-muted);
+            font-size: calc(10px * var(--ui-scale));
+            font-weight: 500;
+            line-height: 1.2;
         }
 
         .dropdown-item:last-child { border-bottom: none; }
