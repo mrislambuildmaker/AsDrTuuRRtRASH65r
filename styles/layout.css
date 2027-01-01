@@ -6,7 +6,7 @@
             background-color: #080D18;
             background-image: none;
             border: 1px solid rgba(148, 163, 184, 0.22);
-            border-radius: 20px;
+            border-radius: 0 0 20px 20px;
         }
 
         .wave-background-canvas {
