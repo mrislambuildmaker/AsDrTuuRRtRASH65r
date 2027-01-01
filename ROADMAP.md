@@ -119,3 +119,11 @@ Any exception to these rules or any change in development order requires the own
 - **Changed:** `app/`, `components/`, `styles/` recreated; `lib/game/` added for the HTML file's script logic.
 - **Verification:** lint (1 font warning), typecheck, build and a headless browser check of menus, tabs, modals and points play passed.
 - **Supabase/database:** No operation performed.
+
+## Authorized Task Record — 2027-01-01 (Stage shadow and grid visibility)
+
+- **Requested task:** Remove the dark shadow appearing immediately above Slot 1 and reduce the Stage grid-line opacity.
+- **Inspected:** `ROADMAP.md`, `styles/game-stage.css`, `lib/game/stage.ts`, `styles/control-panel.css`, `components/game/GameStage.tsx`, and the supplied screenshot.
+- **Changed:** `styles/game-stage.css` — removed the Stage's external downward shadow while retaining its subtle inset highlight and border. `lib/game/stage.ts` — reduced grid stroke opacity from 0.15 to 0.07.
+- **Preservation:** No Slot controls, bet behavior, game logic, slider effects, or other styles changed.
+- **Verification:** Exact source rules checked before update; post-update source reread required. No browser visual test or build run in this task.
