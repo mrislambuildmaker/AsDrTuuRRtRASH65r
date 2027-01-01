@@ -348,3 +348,14 @@ Any exception to these rules or any change in development order requires the own
 - **Changed:** `components/game/ControlsGrid.tsx` — inserted a non-interactive three-section bar after the second Slot component. `styles/control-panel.css` — added a full-width dark translucent bar, subtle border, equal-width labels, and restrained center separator/highlight.
 - **Preservation:** No buttons, click handlers, tab switching, betting behavior, game logic, APIs, or backend/database resources were changed. No SQL, Supabase, logs, or deployment operation performed.
 - **Verification:** Source-level checks and post-update rereads performed for the inserted markup and CSS. No build or browser visual test performed.
+
+
+## Authorized Task Record — 2027-01-02 (Standalone bet activity bar placement correction)
+
+- **Requested task:** Correct the activity bar placement so it is not nested inside the Slot controls grid or visually joined to the Stage surface; keep it as a separate bar below Slot 2.
+- **Authorization:** Owner explicitly approved this correction.
+- **Inspected:** Current `ROADMAP.md`, `components/game/ControlsGrid.tsx`, `components/game/GameTab.tsx`, `styles/control-panel.css`, `styles/layout.css`, and `app/page.tsx` on `main`.
+- **Changed:** `components/game/ControlsGrid.tsx` — removed the activity bar so this component contains only Slot 1 and Slot 2. `components/game/GameTab.tsx` — rendered the bar as a separate sibling immediately after `ControlsGrid`. `styles/control-panel.css` — gave the standalone bar its own opaque dark background, independent border and rounded corners, and retained three equal-width labels.
+- **Preservation:** Slot cards, Stage component/background implementation, layout order, all click handlers, betting/game behavior, APIs, and backend/database resources were not changed. The bar remains visual-only; no interactions were added. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Re-fetched all three changed source files from `main`. Confirmed the Slot grid contains only the two Slot components; the bar is a sibling after `ControlsGrid` in `GameTab`; and its CSS uses an opaque standalone background. No build or browser visual test performed.
+- **Commits:** `bd4127bf8ff53a3390f8e65bee6a1652a8c6cc0e` (`ControlsGrid.tsx`); `358addecce48b57a350db706d5b8af33d8a32894` (`GameTab.tsx`); `f16ada9015756a6ba6220848abe21ec2c20cea6d` (`control-panel.css`).
