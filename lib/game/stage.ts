@@ -36,7 +36,7 @@ function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowS
   const { phase, ampY, ampX } = wave;
 
   ctx.save();
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.15)";
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
   ctx.lineWidth = 1;
   for (let baseY = step; baseY < h - step; baseY += step) {
     ctx.beginPath();
