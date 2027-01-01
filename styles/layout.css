@@ -17,3 +17,8 @@
 
         .tab-view.active { display: flex; }
 
+        /* Let only the game cards use the full available width without outer side gutters. */
+        .tab-view#tab-game {
+            width: calc(100% + 20px);
+            margin-inline: -10px;
+        }
