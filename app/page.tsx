@@ -15,16 +15,18 @@ export default function HomePage() {
   return (
     <>
       <ToastContainer />
-      <Header />
       <AnchoredModal />
       <AuthModal />
       <AutoBetModal />
-      <div className="app-container">
-        <GameTab />
-        <HistoryTab />
-        <RanksTab />
-        <RewardsTab />
-        <ProfileTab />
+      <div className="game-main-card">
+        <Header />
+        <div className="app-container">
+          <GameTab />
+          <HistoryTab />
+          <RanksTab />
+          <RewardsTab />
+          <ProfileTab />
+        </div>
       </div>
       <BottomNav />
       <GameRuntime />
