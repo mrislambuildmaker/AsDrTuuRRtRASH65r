@@ -99,6 +99,11 @@ export function startGame() {
     frame = requestAnimationFrame(loop);
   };
   const onResize = () => { syncMenuScale(); resizeCanvas(); };
+  const mainCard = $("mainGridCanvas");
+  const cardObserver = typeof ResizeObserver !== "undefined" && mainCard.parentElement
+    ? new ResizeObserver(() => resizeCanvas())
+    : null;
+  if (cardObserver && mainCard.parentElement) cardObserver.observe(mainCard.parentElement);
   // window, not document: React listens on the document, so stopPropagation only stops listeners above it.
   const onOutsideClick = () => { closeHamburgerMenu(); closeAnchoredModal(); closeRecentResults(); };
   window.addEventListener("resize", onResize);
@@ -116,5 +121,6 @@ export function startGame() {
     clearTimeout(restartTimer);
     window.removeEventListener("resize", onResize);
     window.removeEventListener("click", onOutsideClick);
+    cardObserver?.disconnect();
   };
 }
