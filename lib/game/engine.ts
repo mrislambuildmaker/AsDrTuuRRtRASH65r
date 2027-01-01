@@ -99,7 +99,7 @@ export function startGame() {
     frame = requestAnimationFrame(loop);
   };
   const onResize = () => { syncMenuScale(); resizeCanvas(); };
-  const mainCard = $("mainGridCanvas");
+  const mainCard = $("gameCanvas");
   const cardObserver = typeof ResizeObserver !== "undefined" && mainCard.parentElement
     ? new ResizeObserver(() => resizeCanvas())
     : null;
