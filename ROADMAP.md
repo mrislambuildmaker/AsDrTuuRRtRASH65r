@@ -174,3 +174,16 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** `GameStage.tsx`, all three button labels and click handlers, stage rendering, canvas, and game logic remain unchanged.
 - **Verification:** CSS block updated and post-update source reread/check pending. No build or browser visual test performed.
 - **Commit:** `009e5647e10d54e1313272cc95d7745af601cfbc` (`styles/game-stage.css`).
+
+
+## Authorized Task Record — 2027-01-02 (Slot currency label and bet cap)
+
+- **Requested task:** Change Slot 1 and Slot 2 currency labels from PTS to BDT; retain minimum bet at 1; set maximum bet to 10,000 and reject values above the limit.
+- **Authorization:** Owner explicitly authorized completion of website work and commencement of this specific Game Engine-stage change.
+- **Inspected:** Current roadmap and the exact Slot UI, panel action, state constants, Auto Bet validation/display, Bet Limit modal, and amount-field component files.
+- **Changed:** `components/game/ControlPanel.tsx`, `lib/game/panels.ts`, `lib/game/state.ts`, `lib/game/autobet.ts`, `lib/game/ui.ts`, and `components/modals/AmountField.tsx`.
+- **Currency:** Replaced the Slot/Auto Bet-facing PTS labels and related bet/claim messages with BDT. No amount calculations, balance logic, payout logic, or UI layout was changed.
+- **Limits:** `MIN_BET` remains 1; `MAX_BET` is now 10,000. Existing manual bet and Auto Bet validation use these shared constants, so values greater than 10,000 are rejected; amount stepper/scaling remains capped at the maximum.
+- **Preservation:** No SQL, Supabase, database, API, wallet, or deployment operation performed. No unrelated game-engine behavior changed.
+- **Verification:** All six changed files were fetched again from `main`; source checks confirm no remaining PTS labels in those files, BDT labels are present, and `MAX_BET = 10000`. No build or browser interaction test was run.
+- **Commits:** `b56dfd2d5091a8cc1b9565df6f4c9189e47aba37` (`ControlPanel.tsx`); `7d4450b6fa6ae688a88dc25627a3fe8ba0f340b2` (`panels.ts`); `8f26dd58da90a794afe539ee98983f1f587a16bb` (`state.ts`); `d3811ee58035fdddd350e8f7ed6a5cf411454c28` (`autobet.ts`); `1d2a536614840cf0d27409e631be6b0a01114201` (`ui.ts`); `eb528dfa978410ab1f1c9028f2dfe709ffbf12d0` (`AmountField.tsx`).
