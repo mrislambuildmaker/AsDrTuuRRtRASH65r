@@ -127,3 +127,12 @@ Any exception to these rules or any change in development order requires the own
 - **Changed:** `styles/game-stage.css` — removed the Stage's external downward shadow while retaining its subtle inset highlight and border. `lib/game/stage.ts` — reduced grid stroke opacity from 0.15 to 0.07.
 - **Preservation:** No Slot controls, bet behavior, game logic, slider effects, or other styles changed.
 - **Verification:** Exact source rules checked before update; post-update source reread required. No browser visual test or build run in this task.
+
+## Authorized Task Record — 2027-01-01 (Deeper red trail underlay)
+
+- **Requested task:** Make the red color layer beneath the airplane's trail darker/deeper.
+- **Inspected:** `ROADMAP.md` and `lib/game/stage.ts`; identified the trail fill gradient beneath the curve.
+- **Changed:** `lib/game/stage.ts` — changed the under-trail gradient from bright red at 0.30/0.18 opacity to deeper red `rgba(190, 0, 36, 0.48)` and `rgba(190, 0, 36, 0.30)`.
+- **Preservation:** Trail stroke/glow, airplane, multiplier colors, Stage grid, Aurora/Glacier effects, and game behavior were not changed.
+- **Verification:** Re-read source and confirmed the new two gradient stops. No build or live visual test performed.
+- **Commit:** `f7ad59c9b25074952765fc5d5c96d214af5aa836`.
