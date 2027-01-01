@@ -1,0 +1,124 @@
+        /* Unified AutoBet Modal (+15% scaled to match UI zoom ratio) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 12, 0.78);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            z-index: 160;
+        }
+
+        .modal-backdrop.show { display: flex; }
+
+        .auto-modal-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85);
+        }
+
+        .auto-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 19px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .auto-modal-header h3 { font-size: 1.22rem; font-weight: 800; }
+
+        .auto-modal-body {
+            padding: 17px 19px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            max-height: 84dvh;
+            overflow-y: auto;
+        }
+
+        .field-group { display: flex; flex-direction: column; gap: 5px; }
+        .field-label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.97rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .field-input {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 11px 14px;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .strategy-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 13px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .strategy-title { font-size: 1.02rem; font-weight: 800; color: var(--text-main); }
+
+        .strategy-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        .strategy-toggle button {
+            padding: 10px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-dark);
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .strategy-toggle button.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #fff;
+        }
+
+        .pct-row { display: none; align-items: center; gap: 9px; }
+        .pct-row.show { display: flex; }
+
+        .modal-footer-btns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 3px; }
+
+        .btn-secondary {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.06rem;
+            cursor: pointer;
+        }
+
+        .btn-primary-blue {
+            background: var(--accent-blue);
+            border: none;
+            color: #fff;
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1.06rem;
+            cursor: pointer;
+        }
+

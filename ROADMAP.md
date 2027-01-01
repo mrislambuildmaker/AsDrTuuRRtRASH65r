@@ -112,3 +112,10 @@ Any exception to these rules or any change in development order requires the own
 - **Changed:** `next.config.ts` (added `basePath`), `.github/workflows/deploy.yml` (new), `ROADMAP.md`.
 - **Verification:** Local production build succeeded and asset URLs use the base path. The live deployment result is shown in GitHub Actions.
 - **Supabase/database:** No operation performed.
+
+## Authorized Task Record — 2027-01-01 (component split from owner's HTML design)
+
+- **Requested task:** Replace `app/`, `components/` and `styles/` with a split of the owner's HTML design, without changing the design, then deploy.
+- **Changed:** `app/`, `components/`, `styles/` recreated; `lib/game/` added for the HTML file's script logic.
+- **Verification:** lint (1 font warning), typecheck, build and a headless browser check of menus, tabs, modals and points play passed.
+- **Supabase/database:** No operation performed.

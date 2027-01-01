@@ -1,0 +1,155 @@
+        /* Stacked Control Panels (+15% scaled) */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .control-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 9px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .panel-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2px;
+        }
+
+        .mode-switch button {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 4px 12px;
+            border-radius: 13px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mode-switch button.active {
+            background: var(--bg-panel);
+            color: var(--text-main);
+        }
+
+        .autobet-badge {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #60a5fa;
+            background: rgba(37, 99, 235, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            padding: 2px 9px;
+            border-radius: 11px;
+            display: none;
+        }
+
+        .autobet-badge.active { display: inline-flex; align-items: center; }
+
+        .panel-main-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .panel-left {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3px;
+        }
+
+        .stepper button {
+            width: 30px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-panel);
+            color: var(--text-main);
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .stepper input {
+            flex: 1;
+            width: 56px;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            text-align: center;
+            font-size: 0.96rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .quick-amounts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+
+        .quick-amounts button {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 0;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .action-btn {
+            flex: 0.9;
+            min-width: 124px;
+            height: 64px;
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.02rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            text-transform: uppercase;
+            background: var(--accent-green);
+            box-shadow: 0 3px 0 #1b7430;
+            padding: 5px 10px;
+        }
+
+        .action-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #1b7430; }
+        .action-btn.waiting { background: var(--accent-red); box-shadow: 0 3px 0 #9f0327; }
+        .action-btn.cashout { background: var(--accent-orange); box-shadow: 0 3px 0 #b45309; }
+        .action-btn.auto-running { background: var(--accent-blue); box-shadow: 0 3px 0 #1d4ed8; }
+
+        .action-btn span.sub-val { font-size: 0.8rem; font-weight: 700; opacity: 0.95; }
+

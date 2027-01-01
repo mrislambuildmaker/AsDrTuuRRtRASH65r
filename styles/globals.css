@@ -1,2 +1,12 @@
-@import "./original.css";
-.markup-fragment { display: contents; }
+@import "./base.css";
+@import "./header.css";
+@import "./dropdown.css";
+@import "./info-modal.css";
+@import "./layout.css";
+@import "./history.css";
+@import "./game-stage.css";
+@import "./toast.css";
+@import "./control-panel.css";
+@import "./modals.css";
+@import "./tabs.css";
+@import "./bottom-nav.css";

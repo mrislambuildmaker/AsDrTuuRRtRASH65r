@@ -1,0 +1,51 @@
+
+        :root {
+            --bg-dark: #0b0e14;
+            --bg-card: #151921;
+            --bg-panel: #1b202b;
+            --accent-red: #e50539;
+            --accent-green: #28a745;
+            --accent-orange: #f59e0b;
+            --accent-blue: #2563eb;
+            --text-main: #ffffff;
+            --text-muted: #8b95a5;
+            --border-color: #262c3a;
+            --nav-height: 60px;
+
+            /* Main interface px scale & menu button sizing */
+            --main-ui-px: 16px;
+            --ui-scale: calc(var(--main-ui-px) / 16px);
+            --menu-btn-size: calc(33px * var(--ui-scale));
+            --menu-btn-font: calc(15.68px * var(--ui-scale));
+            --menu-item-pad-y: calc(13px * var(--ui-scale));
+            --menu-item-pad-x: calc(16px * var(--ui-scale));
+            --menu-item-font: calc(17.28px * var(--ui-scale));
+
+            /* Multiplier 6-Tier Colors */
+            --multi-c0: #FFD700;  /* 1x - 1.5x Gold */
+            --multi-c1: #ff3b30;  /* 1.5x - 2x Red */
+            --multi-c2: #facc15;  /* 2x - 3x Yellow */
+            --multi-c3: #ff4da6;  /* 3x - 5x Pink */
+            --multi-c4: #00BFFF;  /* 5x - 10x */
+            --multi-c5: #39FF14;  /* 10x - 10000x */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 0 calc(var(--nav-height) + 12px) 0;
+        }
+

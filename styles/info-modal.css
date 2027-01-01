@@ -1,0 +1,57 @@
+        /* Compact Anchored Modal (+15% matching scale) */
+        .anchored-modal {
+            position: fixed;
+            top: 60px;
+            right: 14px;
+            width: min(390px, calc(100vw - 24px));
+            max-height: 320px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 130;
+        }
+
+        .anchored-modal.show { display: flex; }
+
+        .anchored-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 16px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 800;
+            font-size: 1.12rem;
+        }
+
+        .anchored-modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            width: var(--menu-btn-size);
+            height: var(--menu-btn-size);
+            min-width: var(--menu-btn-size);
+            min-height: var(--menu-btn-size);
+            font-size: calc(21px * var(--ui-scale));
+            cursor: pointer;
+            padding: 2px 7px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .anchored-modal-body {
+            padding: 15px 16px;
+            font-size: 1.04rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            overflow-y: auto;
+        }
+
+        .anchored-modal-body strong { color: var(--text-main); }
+
