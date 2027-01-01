@@ -18,11 +18,11 @@ export default function LiquidWavesBackground() {
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = card.getBoundingClientRect();
+      const rect = card!.getBoundingClientRect();
       w = rect.width;
       h = rect.height;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      canvas!.width = w * dpr;
+      canvas!.height = h * dpr;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
