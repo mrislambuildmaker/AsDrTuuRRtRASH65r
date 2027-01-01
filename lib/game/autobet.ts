@@ -24,7 +24,7 @@ export function syncAutoModal() {
     input(`${t}PctInput`).disabled = isReset;
   });
   ["autoBaseAmount", "autoStopProfit", "autoStopLoss"].forEach((id) => {
-    $(`${id}Total`).textContent = `${(parseFloat(input(id).value) || 0).toFixed(2)} PTS`;
+    $(`${id}Total`).textContent = `${(parseFloat(input(id).value) || 0).toFixed(2)} BDT`;
   });
   $("autoAdvancedBox").hidden = !advancedOn();
 }
@@ -64,8 +64,8 @@ const num = (id: string, min: number, fallback: number) => Math.max(min, parseFl
 function formError() {
   const value = (id: string) => (input(id).value.trim() === "" ? NaN : Number(input(id).value));
   const base = value("autoBaseAmount");
-  if (!(base >= MIN_BET)) return `Minimum bet is ${MIN_BET} PTS`;
-  if (base > MAX_BET) return `Maximum bet is ${MAX_BET} PTS`;
+  if (!(base >= MIN_BET)) return `Minimum bet is ${MIN_BET} BDT`;
+  if (base > MAX_BET) return `Maximum bet is ${MAX_BET} BDT`;
   const held = game.panels[activeIdx];
   const refund = held.state === "queued" && game.gameState === "WAITING" ? held.stake : 0;
   if (base > game.points + refund) return "Not enough points!";
