@@ -8,7 +8,7 @@ const infoCard = (label: string, value: string, detail: string, tone = "neutral"
 const modalContents: Record<string, string> = {
   Fairness: `
     <p class="rules-intro">How each round's crash point is selected.</p>
-    <div class="rules-grid">
+    <div class="rules-stack">
       ${infoCard("ROUND RANDOMNESS", "Random", "The current game code uses JavaScript Math.random().", "blue")}
       ${infoCard("LOW-END OUTCOME", "1.00x", "A 4% random branch returns a 1.00x crash point.", "red")}
       ${infoCard("CALCULATED RANGE", "Up to 10,000x", "Other outcomes use the current multiplier formula and are capped at 10,000x.", "gold")}
@@ -17,7 +17,7 @@ const modalContents: Record<string, string> = {
     <p class="rules-note">The current implementation does not establish or guarantee a fixed house edge. Do not treat the displayed results as independently verifiable.</p>`,
   "Bet Limit": `
     <p class="rules-intro">Limits apply separately to each betting panel.</p>
-    <div class="rules-grid">
+    <div class="rules-stack">
       ${infoCard("MINIMUM BET", "1 BDT", "Smallest accepted bet.", "green")}
       ${infoCard("MAXIMUM BET", "10,000 BDT", "Largest accepted bet per panel, per round.", "red")}
       ${infoCard("AUTO CLAIM", "1.05x+", "Auto Claim target must be at least 1.05x.", "blue")}
@@ -80,15 +80,7 @@ export function openAnchoredModal(title: string, e: { stopPropagation(): void })
   closeHamburgerMenu();
   $("anchoredModalTitle").textContent = title;
   $("anchoredModalBody").innerHTML = modalContents[title] || "";
-  const btnRect = $("hamburgerBtn").getBoundingClientRect();
-  const modalWidth = Math.min(390, window.innerWidth - 24);
-  const leftPos = Math.max(12, Math.min(window.innerWidth - modalWidth - 12, btnRect.right - modalWidth));
-  const modal = $("anchoredModal");
-  modal.style.width = `${modalWidth}px`;
-  modal.style.top = `${btnRect.bottom + 8}px`;
-  modal.style.left = `${leftPos}px`;
-  modal.style.right = "auto";
-  modal.classList.add("show");
+  $("anchoredModal").classList.add("show");
 }
 
 export function closeAnchoredModal() { $("anchoredModal").classList.remove("show"); }
