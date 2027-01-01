@@ -218,3 +218,13 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Header, Result, and Stage ordering/positions, Stage height, history controls, Slot controls, click handlers, game behavior, and backend/database resources were not intentionally changed. No SQL, Supabase, logs, or deployment operation performed.
 - **Verification:** Re-fetched the five changed files from main and checked the shared wrapper, matching Stage gradient, and transparent Header/Result/Stage surfaces. No build or browser visual test was run.
 - **Commits:** d53ffbad66b2031da15b94c51883ee80bc88e12e, edb4078e8cc5d66f3ae9d648f9aaa58777b0bf76, adc15d37f1312b48a660d60cf19dc6339a6c71e5, a1126ec222bcc8665d87a1cba1e5d1b652083dc8, 11772d3d1bead7b64d461130143d26a63acd71af, 5c4d71f82f44574fae4a0a7b2849823a87215f54.
+
+
+## Authorized Task Record — 2027-01-02 (Extend Stage grid through Header and Result)
+
+- **Requested task:** Extend the existing Stage grid pattern continuously through the Result strip and Header while preserving the current grid design, color, opacity, and all existing UI positions.
+- **Inspected:** Current roadmap; `lib/game/stage.ts`, `components/game/GameStage.tsx`, `components/game/GameRuntime.tsx`, `lib/game/engine.ts`, `styles/game-stage.css`, `styles/layout.css`, `styles/header.css`, `styles/history.css`, `styles/base.css`, and `app/page.tsx`.
+- **Finding:** The animated grid is drawn into the Stage canvas with `rgba(148, 163, 184, 0.07)`; the Stage canvas also draws the airplane/trail and alternate stage effects. Extending that entire canvas would alter the game drawing area, so the grid was separated onto a dedicated shared-card canvas.
+- **Changed:** `app/page.tsx` — added a decorative grid canvas inside the existing shared card. `lib/game/stage.ts` — sized that canvas to the shared card and draw the same existing animated grid there, while leaving airplane/trail and Stage effects on the original Stage canvas. `styles/layout.css` — placed the grid canvas behind the existing UI without changing layout dimensions or spacing. `lib/game/engine.ts` — observes shared-card size changes and resizes the grid canvas, with observer cleanup on unmount.
+- **Preservation:** Existing grid stroke color/opacity, line spacing, wave motion parameters, Header/Result/Stage positions, Stage canvas dimensions, airplane/trail drawing, Stage effects, controls, game logic, and backend/database resources remain unchanged. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Source-level checks and post-update reread performed for all changed files. No build or browser visual test performed.
