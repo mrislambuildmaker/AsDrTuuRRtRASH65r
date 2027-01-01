@@ -57,7 +57,7 @@ export function startAutoBetFromModal() {
   if (p.state === "queued" && game.gameState === "WAITING") { game.points += p.stake; p.state = "idle"; }
 
   auto.enabled = true;
-  auto.baseAmount = num("autoBaseAmount", 10, 10);
+  auto.baseAmount = num("autoBaseAmount", 1, 1);
   auto.currentAmount = auto.baseAmount;
   auto.targetMulti = num("autoTargetMulti", 1.05, 1.5);
   auto.remainingRounds = Math.max(0, parseInt(input("autoRoundsCount").value) || 0);
@@ -112,7 +112,7 @@ export function applyAutoStrategy(idx: number, won: boolean, netDelta: number) {
   auto.sessionNet += netDelta;
   const mode = won ? auto.onWinMode : auto.onLossMode;
   const pct = won ? auto.onWinPct : auto.onLossPct;
-  auto.currentAmount = mode === "reset" ? auto.baseAmount : Math.max(10, +(auto.currentAmount * (1 + pct / 100)).toFixed(2));
+  auto.currentAmount = mode === "reset" ? auto.baseAmount : Math.max(1, +(auto.currentAmount * (1 + pct / 100)).toFixed(2));
   if (auto.remainingRounds > 0) {
     auto.remainingRounds -= 1;
     if (auto.remainingRounds <= 0) return stopAutoBet(idx, "Completed Target Rounds");

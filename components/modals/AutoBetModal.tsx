@@ -13,8 +13,8 @@ export default function AutoBetModal() {
         </div>
         <div className="auto-modal-body">
             <div className="field-group">
-                <div className="field-label-row"><span>Base Bet Amount (PTS)</span><span>Min: 10</span></div>
-                <input type="number" className="field-input" id="autoBaseAmount" defaultValue="50" min="10" />
+                <div className="field-label-row"><span>Base Bet Amount (PTS)</span><span>Min: 1</span></div>
+                <input type="number" className="field-input" id="autoBaseAmount" defaultValue="1" min="1" />
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "9px" }}>
                 <div className="field-group">

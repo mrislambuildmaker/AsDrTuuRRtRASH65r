@@ -4,7 +4,7 @@ import { resizeCanvas } from "./stage";
 
 const modalContents: Record<string, string> = {
   Fairness: "Each round crash multiplier is generated deterministically using a seeded RNG formula with a fixed 3% house margin.<br><br><strong>Current Seed:</strong> AV-SEED-2026-X9",
-  "Bet Limit": "<strong>Minimum Entry:</strong> 10 PTS<br><strong>Maximum Entry:</strong> 5,000 PTS per panel<br><strong>Max Auto/Claim Cap:</strong> 100,000 PTS / round",
+  "Bet Limit": "<strong>Minimum Entry:</strong> 1 PTS<br><strong>Maximum Entry:</strong> 5,000 PTS per panel<br><strong>Max Auto/Claim Cap:</strong> 100,000 PTS / round",
   "How To Play": "1. Set your points entry in one or both panels.<br>2. Press <strong>PLAY</strong> before takeoff or use <strong>Auto Bet</strong>.<br>3. Press <strong>CLAIM</strong> (or let Auto Claim lock it) before crash.",
   Terms: "This platform operates on a points-based virtual system for entertainment. Session progress and balances may reset if local storage is cleared.",
 };

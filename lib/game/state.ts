@@ -31,7 +31,7 @@ const createState = () => ({
   roundsPlayed: 0,
   bestMulti: 0,
   rewardsClaimed: { daily: false, flight: false },
-  panels: [createPanel(50, 1.8), createPanel(100, 2)],
+  panels: [createPanel(1, 1.8), createPanel(1, 2)],
 });
 
 export let game = createState();

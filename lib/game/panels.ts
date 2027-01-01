@@ -13,7 +13,7 @@ export function updatePanelUI(idx: number) {
   const label = btn.firstElementChild as HTMLElement;
   const sub = $(`btnSub${idx}`);
   const badge = $(`autoBadge${idx}`);
-  const inputVal = parseFloat(input(`entryInput${idx}`).value) || 10;
+  const inputVal = parseFloat(input(`entryInput${idx}`).value) || 1;
 
   badge.classList.toggle("active", p.auto.enabled);
   if (p.auto.enabled) {
@@ -50,7 +50,7 @@ function setAmount(idx: number, val: number) {
 }
 
 export function adjustEntry(idx: number, delta: number) {
-  setAmount(idx, Math.max(10, (parseInt(input(`entryInput${idx}`).value) || 10) + delta));
+  setAmount(idx, Math.max(1, (parseInt(input(`entryInput${idx}`).value) || 1) + delta));
 }
 
 export const setEntry = setAmount;
@@ -71,7 +71,7 @@ export function claimActivePanel(idx: number, claimMulti: number, isAutoClaim = 
 export function handlePanelAction(idx: number) {
   initAudio();
   const p = game.panels[idx];
-  const inputVal = parseFloat(input(`entryInput${idx}`).value) || 10;
+  const inputVal = parseFloat(input(`entryInput${idx}`).value) || 1;
   if (p.auto.enabled && p.state === "idle") { stopAutoBet(idx, "Auto Bet Stopped"); return; }
   if (p.state === "idle") {
     if (inputVal > game.points) { showToast("Not enough points!"); return; }

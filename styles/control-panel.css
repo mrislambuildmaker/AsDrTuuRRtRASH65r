@@ -160,3 +160,15 @@
 .panel-left { grid-column: 1; grid-row: 2; }
 .control-panel .action-btn { grid-column: 2; grid-row: 1 / span 2; height: auto; align-self: stretch; margin-bottom: 3px; font-size: 1.25rem; }
 .control-panel .action-btn span.sub-val { font-size: 0.9rem; }
+
+/* Slimmer slot cards with proportionally smaller controls */
+.control-panel { padding: 6px 9px; gap: 4px; border-radius: 12px; column-gap: 8px; }
+.mode-switch button { padding: 2px 10px; font-size: 0.7rem; }
+.panel-left { gap: 4px; }
+.stepper { padding: 2px; }
+.stepper button { width: 24px; height: 22px; font-size: 0.9rem; }
+.stepper input { font-size: 0.86rem; }
+.quick-amounts { gap: 4px; }
+.quick-amounts button { padding: 2px 0; font-size: 0.7rem; border-radius: 7px; }
+.control-panel .action-btn { font-size: 1.05rem; border-radius: 10px; }
+.control-panel .action-btn span.sub-val { font-size: 0.75rem; }

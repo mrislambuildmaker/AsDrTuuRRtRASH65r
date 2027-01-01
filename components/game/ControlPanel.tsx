@@ -19,7 +19,7 @@ export default function ControlPanel({ index, stake, quickAmounts }: ControlPane
                     <div className="panel-left">
                         <div className="stepper">
                             <button onClick={() => adjustEntry(index, -10)}>−</button>
-                            <input type="number" id={`entryInput${index}`} defaultValue={stake} min="10" />
+                            <input type="number" id={`entryInput${index}`} defaultValue="01" min="1" />
                             <button onClick={() => adjustEntry(index, 10)}>+</button>
                         </div>
                         <div className="quick-amounts">
