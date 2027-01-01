@@ -197,3 +197,14 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Card internals, card heights, gaps, typography, controls, game logic, and other page layouts were not changed. No SQL, Supabase, database, API, wallet, or deployment operation performed.
 - **Verification:** Source inspection confirmed the shared outer gutter and the game-only selector. Post-update source reread pending; no build or browser visual test run.
 - **Commit:** `019b1b0b47d2afc959d2a029a6fcd443aaa6b371` (`styles/layout.css`).
+
+
+## Authorized Task Record — 2027-01-02 (Game cards slight outer side gap)
+
+- **Requested task:** Retain a small amount of outer side spacing around the Result Card, Stage, Slot 1, and Slot 2 instead of making the cards completely flush to the screen edges.
+- **Authorization:** Owner explicitly approved the proposed 4px side gap refinement.
+- **Inspected:** Current `ROADMAP.md` and `styles/layout.css` on `main`; confirmed the game-only width override and the parent container's 10px horizontal padding.
+- **Changed:** `styles/layout.css` only — adjusted the game-tab expansion from 20px / -10px to 12px / -6px, leaving an effective 4px outer side gap while retaining the reduced spacing. Other tabs are unaffected.
+- **Preservation:** No card internals, gaps between cards, layout of other tabs, game logic, APIs, or backend resources changed. No SQL, Supabase, database, or deployment operation performed.
+- **Verification:** CSS and roadmap reread from `main` after the update. No build or browser visual test performed.
+- **Commit:** `598f0c9260c5e01baf2d6c52ef76ca239197ee66` (`styles/layout.css`).
