@@ -1,12 +1,12 @@
-        /* Flat Full-Width Header (+15% scaled) */
+        /* Header remains in its original position; the shared game card supplies its background. */
         header {
             width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--bg-card);
+            background: transparent;
             padding: 10px 14px;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 0;
             position: sticky;
             top: 0;
             z-index: 80;
@@ -69,4 +69,3 @@
             border-color: var(--accent-red);
             color: var(--accent-red);
         }
-
