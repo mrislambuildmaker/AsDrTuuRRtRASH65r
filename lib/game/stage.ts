@@ -93,21 +93,9 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
     ctx.quadraticCurveTo(cpX, h, targetX, targetY);
   };
 
-  ctx.save();
-  ctx.setLineDash([5, 7]);
-  ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.24)`;
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.moveTo(targetX, targetY);
-  ctx.lineTo(targetX, h);
-  ctx.moveTo(targetX, targetY);
-  ctx.lineTo(0, targetY);
-  ctx.stroke();
-  ctx.restore();
-
   const grad = ctx.createLinearGradient(0, targetY, 0, h);
   grad.addColorStop(0, tier.rgba);
-  grad.addColorStop(0.65, `rgba(${r}, ${g}, ${b}, 0.08)`);
+  grad.addColorStop(0.65, `rgba(${r}, ${g}, ${b}, 0.18)`);
   grad.addColorStop(1, "rgba(0, 0, 0, 0)");
   curve();
   ctx.lineTo(targetX, h);
