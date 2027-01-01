@@ -247,3 +247,13 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Existing Header content, game controls, bet/claim calculations, crash-point generation, multiplier/trail drawing, and backend/database resources were not intentionally changed. No SQL or Supabase operation performed.
 - **Verification:** All changed source files were fetched again from `main` and inspected. Event names and handlers match across the engine, theme selector, and Liquid Waves component. A production build, GitHub Actions result, and browser visual test have not yet been confirmed.
 - **Commits:** `1408138909b6ad38ea24d06f7d04e5c187960d1f` (top corners); `31d6d7557d3cda5c7ee79a286f212d660e628f47` (Header divider); `0bd360931ab3a8aa212fae7d6845a476868839d1` (Liquid Waves and Glacier layer); `394a2b363bd3ba68aae9b965571cda471e958735` (round motion signals); `a1bfb6fc71fc1e72df24b2f38fc0a5efdf480761` (Glacier theme signal and Stage haze).
+
+
+## Authorized Task Record — 2027-01-02 (Glacier overlay and Header divider refinement)
+
+- **Requested task:** Keep the Liquid Waves background visible without the dark Glacier Stage overlay; make the Header divider thinner and fade both ends so its endpoints are not visible.
+- **Authorization:** Owner explicitly approved these two changes.
+- **Inspected:** Current roadmap; `lib/game/stage.ts`, `styles/header.css`, `components/game/LiquidWavesBackground.tsx`, and `styles/game-stage.css`.
+- **Changed:** `lib/game/stage.ts` — removed only the Glacier-specific Stage haze/overlay; Glacier falling particles remain in the shared Liquid Waves background component. `styles/header.css` — changed the divider to 0.5px, inset it 24px from both sides, and applied transparent edge fades.
+- **Preservation:** Liquid Waves drawing/animation, Glacier snowfall, Rays/Aurora behavior, Header content, and game/betting logic remain unchanged. No database, SQL, Supabase, or deployment operation performed.
+- **Verification:** Source-level guards matched the exact prior Glacier overlay and divider blocks before editing. Post-update reread/build/browser visual verification pending.
