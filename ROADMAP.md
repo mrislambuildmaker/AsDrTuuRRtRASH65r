@@ -164,3 +164,13 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Existing arrow toggle, six-result top strip data limit, full-history rendering, game state, multiplier tiers, game engine, APIs, and backend/database resources were not changed.
 - **Verification:** Updated files reread from `main`; source checks confirm six-result strip, 27-result popover, and absence of the close control/header. No build or browser visual test performed.
 - **Commits:** `c442967a107a60434b1049f63676317b932ecf23` (`lib/game/history.ts`); `470a7a976d8bc7f80d696cde619e72da7a8c26d4` (`components/game/RecentResultsPopover.tsx`); `2aeb7fa83086c490b9540829d56040d5bec35c89` (`styles/history.css`).
+
+
+## Authorized Task Record — 2027-01-02 (Stage theme selector placement)
+
+- **Requested task:** Move the Rays, Aurora, and Glacier controls to the Stage's bottom-right corner, remove their separate card/container appearance, and align them neatly with the Stage border.
+- **Inspected:** Current `ROADMAP.md`, `components/game/GameStage.tsx`, and `styles/game-stage.css`. Confirmed the three buttons already share the `.stage-slider` wrapper and existing `setStageSlide` handlers.
+- **Changed:** `styles/game-stage.css` only — positioned the wrapper at `right: 12px; bottom: 10px`; removed wrapper background, border, padding, rounded card and backdrop blur; made each button transparent and styled the active state with a thin accent underline.
+- **Preservation:** `GameStage.tsx`, all three button labels and click handlers, stage rendering, canvas, and game logic remain unchanged.
+- **Verification:** CSS block updated and post-update source reread/check pending. No build or browser visual test performed.
+- **Commit:** `009e5647e10d54e1313272cc95d7745af601cfbc` (`styles/game-stage.css`).
