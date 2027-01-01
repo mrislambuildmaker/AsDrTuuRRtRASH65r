@@ -2,7 +2,7 @@
         .game-stage {
             position: relative;
             width: 100%;
-            height: clamp(192px, 30.42dvh, 325px);
+            height: clamp(180.48px, 28.5948dvh, 305.5px);
             background: transparent;
             border: 0;
             border-radius: 0;
