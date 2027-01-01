@@ -39,7 +39,7 @@ function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowS
   ctx.save();
   ctx.strokeStyle = "rgba(148, 163, 184, 0.15)";
   ctx.lineWidth = 1;
-  for (let baseY = 0; baseY <= h + step; baseY += step) {
+  for (let baseY = step; baseY < h - step; baseY += step) {
     ctx.beginPath();
     for (let x = 0; x <= w + 7; x += 7) {
       const y = baseY + Math.sin(x * 0.022 - phase + baseY * 0.03) * ampY;
@@ -48,7 +48,7 @@ function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowS
     }
     ctx.stroke();
   }
-  for (let baseX = 0; baseX <= w + step; baseX += step) {
+  for (let baseX = step; baseX < w - step; baseX += step) {
     ctx.beginPath();
     for (let y = 0; y <= h + 7; y += 7) {
       const x = baseX + Math.sin(baseX * 0.022 - phase + y * 0.025) * ampX;
