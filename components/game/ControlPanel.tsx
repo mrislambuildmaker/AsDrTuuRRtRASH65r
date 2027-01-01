@@ -30,7 +30,7 @@ export default function ControlPanel({ index, stake, quickAmounts }: ControlPane
                     </div>
                     <button className="action-btn" id={`actionBtn${index}`} onClick={() => handlePanelAction(index)}>
                         <span>PLAY</span>
-                        <span className="sub-val" id={`btnSub${index}`}>{stake} PTS</span>
+                        <span className="sub-val" id={`btnSub${index}`}>{stake} BDT</span>
                     </button>
                 </div>
             </div>
