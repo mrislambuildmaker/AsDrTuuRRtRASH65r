@@ -106,7 +106,7 @@
         }
 
         .multiplier-display {
-            font-size: clamp(2.4rem, 8.6vw, 4.15rem);
+            font-size: clamp(1.92rem, 6.88vw, 3.32rem);
             font-weight: 900;
             letter-spacing: -0.02em;
             text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
@@ -119,10 +119,10 @@
         }
 
         .status-label {
-            font-size: 0.84rem;
+            font-size: 0.672rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1.8px;
+            letter-spacing: 1.44px;
             margin-bottom: 4px;
             color: rgba(226, 232, 240, 0.78);
         }
@@ -130,8 +130,8 @@
         .status-label.flew { color: var(--accent-red); }
 
         .progress-track {
-            width: 192px;
-            height: 6px;
+            width: 153.6px;
+            height: 4.8px;
             background: rgba(255, 255, 255, 0.12);
             border-radius: 999px;
             overflow: hidden;
