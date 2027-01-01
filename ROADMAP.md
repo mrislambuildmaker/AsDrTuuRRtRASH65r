@@ -328,3 +328,14 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Slot controls, amounts, bet handlers, game calculations, Stage rendering, Header menu behavior, points value/updates, APIs, and backend/database resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
 - **Verification:** Source-level target checks and post-update rereads performed. No build or browser visual measurement was available/performed; the Slot percentage is an approximate CSS sizing adjustment based on its content-driven height, while Stage clamp values are scaled exactly by 6%.
 - **Commit:** Recorded after the authorized file updates.
+
+
+## Authorized Task Record — 2027-01-02 (Stage overlay elements reduced by 20%)
+
+- **Requested task:** Reduce the Stage overlay's `NEXT ROUND IN` label, multiplier display, progress bar width/height, and `FLEW AWAY!` label by 20%.
+- **Authorization:** Owner explicitly approved the 20% reduction and the main-branch implementation.
+- **Inspected:** Current `ROADMAP.md` and `styles/game-stage.css` on `main`; confirmed the exact CSS selectors and original dimensions.
+- **Changed:** `styles/game-stage.css` — reduced `.status-label` font size from 0.84rem to 0.672rem and letter spacing from 1.8px to 1.44px (affecting both `NEXT ROUND IN` and `FLEW AWAY!`); scaled `.multiplier-display` responsive clamp values from 2.4rem / 8.6vw / 4.15rem to 1.92rem / 6.88vw / 3.32rem; reduced `.progress-track` width from 192px to 153.6px and height from 6px to 4.8px.
+- **Preservation:** Overlay alignment/positioning, colors, progress fill behavior, animation, game state, betting logic, APIs, and backend/database resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Exact CSS replacements were guarded for one occurrence each before the update. Post-update source reread is being performed; no build or browser visual test performed.
+- **Commit:** `0fbc5c798e7526a4b2c5e89702a87bafefd19bee` (`styles/game-stage.css`).
