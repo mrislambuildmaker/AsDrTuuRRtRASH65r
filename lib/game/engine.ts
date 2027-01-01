@@ -9,6 +9,10 @@ import { closeAnchoredModal, closeHamburgerMenu, syncMenuScale } from "./ui";
 
 let restartTimer: ReturnType<typeof setTimeout> | undefined;
 
+function setRoundMotion(active: boolean) {
+  window.dispatchEvent(new CustomEvent("game-round-motion", { detail: { active } }));
+}
+
 function generateCrashPoint() {
   const r = Math.random();
   if (r < 0.04) return 1;
@@ -16,6 +20,7 @@ function generateCrashPoint() {
 }
 
 function startWaiting() {
+  setRoundMotion(false);
   game.gameState = "WAITING";
   game.waitStartTime = performance.now();
   game.multiplier = 1;
@@ -36,6 +41,7 @@ function startWaiting() {
 }
 
 function startFlight() {
+  setRoundMotion(true);
   game.gameState = "FLYING";
   game.flightStartTime = performance.now();
   game.crashPoint = generateCrashPoint();
@@ -49,6 +55,7 @@ function startFlight() {
 }
 
 function triggerCrash() {
+  setRoundMotion(false);
   game.gameState = "CRASHED";
   game.multiplier = game.crashPoint;
   $("multiplierDisplay").textContent = `${game.multiplier.toFixed(2)}x`;
