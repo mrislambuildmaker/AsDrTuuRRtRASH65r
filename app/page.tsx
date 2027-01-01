@@ -16,6 +16,7 @@ export default function HomePage() {
     <>
       <ToastContainer />
       <div className="game-main-card">
+        <canvas id="mainGridCanvas" aria-hidden="true"></canvas>
         <Header />
         <AnchoredModal />
         <AuthModal />
