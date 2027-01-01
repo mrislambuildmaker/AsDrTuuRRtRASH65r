@@ -318,3 +318,13 @@ Any exception to these rules or any change in development order requires the own
 - **Changed:** `app/layout.tsx` — load Manrope font weights 400–800. `styles/base.css` — apply Manrope as the global interface font. `styles/info-modal.css` — change the information modal to a centered full-width top drawer with downward slide/fade animation; change rule card layout to a single vertical column. `lib/game/ui.ts` — remove button-relative positioning and use the drawer CSS; update Fairness and Bet Limit markup to the vertical stack class. `lib/game/audio.ts` — remove only the Sound toggle toast call and its import; retain sound state, UI synchronization, audio initialization, and click handler.
 - **Preservation:** Menu actions, modal content, close behavior, Sound ON/OFF state changes, sound playback logic, bet/claim behavior, game calculations, APIs, and backend/database resources were not otherwise changed. No SQL, Supabase, logs, or deployment operation performed.
 - **Verification:** Post-update source reread and checks pending. No build or browser visual test performed.
+
+
+## Authorized Task Record — 2027-01-02 (Slot, Stage, and header sizing refinement)
+
+- **Requested task:** Increase the total visible height of Slot 1 and Slot 2 by 7%, reduce Stage height by 6%, and replace the Header PTS label with a white ৳ glyph inside a circular primary-red badge.
+- **Inspected:** Current `ROADMAP.md`, `styles/control-panel.css`, `styles/game-stage.css`, `components/layout/Header.tsx`, `styles/header.css`, and `styles/base.css` for the primary-red design token.
+- **Changed:** `styles/control-panel.css` — increased the Slot card vertical padding from 13px to 16.7px to produce the requested approximately 7% increase in the complete content-driven card height while retaining its width and layout. `styles/game-stage.css` — scaled all three responsive Stage height clamp values by 0.94. `components/layout/Header.tsx` — replaced only the PTS label with a circular ৳ marker while preserving the existing `totalPoints` element. `styles/header.css` — styled the marker with `var(--accent-red)` and white glyph; retained the existing points amount color.
+- **Preservation:** Slot controls, amounts, bet handlers, game calculations, Stage rendering, Header menu behavior, points value/updates, APIs, and backend/database resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Source-level target checks and post-update rereads performed. No build or browser visual measurement was available/performed; the Slot percentage is an approximate CSS sizing adjustment based on its content-driven height, while Stage clamp values are scaled exactly by 6%.
+- **Commit:** Recorded after the authorized file updates.
