@@ -5,7 +5,7 @@
             justify-content: space-between;
             align-items: center;
             background: transparent;
-            padding: 10px 14px;
+            padding: 6px 12px;
             border-bottom: 0;
             position: sticky;
             top: 0;
@@ -35,32 +35,32 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 7px;
-            font-size: 1.22rem;
+            gap: 5px;
+            font-size: 1.04rem;
             font-weight: 900;
             color: var(--accent-red);
             font-style: italic;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
             white-space: nowrap;
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             position: relative;
         }
 
         .score-box {
             background: var(--bg-panel);
-            padding: 5px 12px;
+            padding: 3px 8px;
             border-radius: 18px;
             border: 1px solid var(--border-color);
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.78rem;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             white-space: nowrap;
         }
 
@@ -72,16 +72,16 @@
             background: var(--bg-panel);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            width: var(--menu-btn-size);
-            height: var(--menu-btn-size);
-            min-width: var(--menu-btn-size);
-            min-height: var(--menu-btn-size);
+            width: calc(var(--menu-btn-size) * 0.88);
+            height: calc(var(--menu-btn-size) * 0.88);
+            min-width: calc(var(--menu-btn-size) * 0.88);
+            min-height: calc(var(--menu-btn-size) * 0.88);
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: var(--menu-btn-font);
+            font-size: calc(var(--menu-btn-font) * 0.9);
             flex-shrink: 0;
         }
 
