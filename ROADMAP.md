@@ -267,3 +267,14 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Header content/layout, Liquid Waves background, Result/Stage, controls, game behavior, and backend resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
 - **Verification:** Exact prior CSS block matched before replacement; updated `styles/header.css` was fetched again and the new inset/flat styling confirmed. No build or browser visual test performed.
 - **Commit:** `c7e553049b929dbf8960d5d3b8aa1d6c38748913`.
+
+
+## Authorized Task Record — 2027-01-02 (Full-width Header divider)
+
+- **Requested task:** Remove all left/right empty spacing from the thin white divider below the Header so it reaches both screen-side edges.
+- **Authorization:** Owner explicitly approved the CSS correction and the commit.
+- **Inspected:** Current `ROADMAP.md` and `styles/header.css` on `main`; confirmed the divider is `header::after` and its prior offsets were 28px on both sides.
+- **Changed:** `styles/header.css` only — set `left: 0` and `right: 0`; retained the 0.5px thickness, flat square edges, no shadow, and subtle faded gradient.
+- **Preservation:** No Header content, layout, Liquid Waves, Result/Stage, controls, game logic, backend, database, SQL, Supabase, logs, or deployment resources were changed.
+- **Verification:** Exact CSS block matched before replacement; post-update fetch and source verification performed. No build or browser visual test performed.
+- **Commit:** 488aadb601a64ce20e7540fb8579da25ea5c8cda.
