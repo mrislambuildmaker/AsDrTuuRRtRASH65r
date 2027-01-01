@@ -208,3 +208,13 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** No card internals, gaps between cards, layout of other tabs, game logic, APIs, or backend resources changed. No SQL, Supabase, database, or deployment operation performed.
 - **Verification:** CSS and roadmap reread from `main` after the update. No build or browser visual test performed.
 - **Commit:** `598f0c9260c5e01baf2d6c52ef76ca239197ee66` (`styles/layout.css`).
+
+
+## Authorized Task Record — 2027-01-02 (Unified Stage, Result, and Header background)
+
+- **Requested task:** Keep Header, Result strip, and Stage in their existing positions while removing their separate backgrounds and using the Stage's existing main background as one continuous shared card background.
+- **Inspected:** Current roadmap and the exact app/page.tsx, styles/layout.css, styles/header.css, styles/history.css, and styles/game-stage.css files on main.
+- **Changed:** app/page.tsx — wrapped the existing Header and app content in a shared .game-main-card without changing their order. styles/layout.css — applied the exact existing Stage background gradient, border, and rounded outer card to .game-main-card. styles/header.css — removed the Header's separate background and bottom border. styles/history.css — removed the Result strip's separate background and corner treatment. styles/game-stage.css — made the Stage background transparent and removed its separate border, radius, and shadow so the shared card background shows through.
+- **Preservation:** Header, Result, and Stage ordering/positions, Stage height, history controls, Slot controls, click handlers, game behavior, and backend/database resources were not intentionally changed. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Re-fetched the five changed files from main and checked the shared wrapper, matching Stage gradient, and transparent Header/Result/Stage surfaces. No build or browser visual test was run.
+- **Commits:** d53ffbad66b2031da15b94c51883ee80bc88e12e, adc15d37f1312b48a660d60cf19dc6339a6c71e5, a1126ec222bcc8665d87a1cba1e5d1b652083dc8, 11772d3d1bead7b64d461130143d26a63acd71af, 5c4d71f82f44574fae4a0a7b2849823a87215f54.
