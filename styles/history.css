@@ -1,4 +1,4 @@
-        /* History Wrapper Above Game Stage */
+        /* Result strip shares the Stage background supplied by .game-main-card. */
         .history-wrapper { position: relative; width: 100%; }
 
         .above-stage-history {
@@ -7,8 +7,8 @@
             align-items: center;
             gap: 6px;
             padding: 6px 9px;
-            background: var(--bg-card);
-            border-radius: 15px;
+            background: transparent;
+            border-radius: 0;
         }
 
         .history-pills-scroll {
