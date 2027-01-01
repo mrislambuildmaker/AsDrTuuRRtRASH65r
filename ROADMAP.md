@@ -339,3 +339,12 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Overlay alignment/positioning, colors, progress fill behavior, animation, game state, betting logic, APIs, and backend/database resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
 - **Verification:** Exact CSS replacements were guarded for one occurrence each before the update. Post-update source reread is being performed; no build or browser visual test performed.
 - **Commit:** `0fbc5c798e7526a4b2c5e89702a87bafefd19bee` (`styles/game-stage.css`).
+
+## Authorized Task Record — 2027-01-02 (Visual-only bet activity bar)
+
+- **Requested task:** Add a visual-only bar immediately below Slot 2 with three equal-width labels: `LIVE BETS`, `MY BETS`, and `TOP X`.
+- **Authorization:** Owner explicitly approved implementation; interactions are not part of this task.
+- **Inspected:** `ROADMAP.md`, `components/game/ControlsGrid.tsx`, and `styles/control-panel.css` on `main`.
+- **Changed:** `components/game/ControlsGrid.tsx` — inserted a non-interactive three-section bar after the second Slot component. `styles/control-panel.css` — added a full-width dark translucent bar, subtle border, equal-width labels, and restrained center separator/highlight.
+- **Preservation:** No buttons, click handlers, tab switching, betting behavior, game logic, APIs, or backend/database resources were changed. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Source-level checks and post-update rereads performed for the inserted markup and CSS. No build or browser visual test performed.
