@@ -1,0 +1,39 @@
+/* Auto Bet bottom drawer */
+#autoBetModal { align-items: flex-end; padding: 0; }
+#autoBetModal .auto-modal-card { max-width: 520px; max-height: 84dvh; display: flex; flex-direction: column; background: #222930; border: none; border-radius: 16px 16px 0 0; }
+#autoBetModal.show .auto-modal-card { animation: drawer-up 0.28s ease-out; }
+@keyframes drawer-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { #autoBetModal.show .auto-modal-card { animation: none; } }
+#autoBetModal .auto-modal-header { padding: 6px 8px; background: #222930; border-bottom: 1px solid #36404a; }
+#autoBetModal .auto-modal-header h3 { font-size: 0.86rem; }
+#autoBetModal .anchored-modal-close { width: 26px; height: 26px; min-width: 26px; min-height: 26px; font-size: 0.95rem; }
+#autoBetModal .auto-modal-body { display: block; padding: 8px 8px 0; max-height: none; min-height: 0; color: #a9bacb; }
+.ab-field { margin-bottom: 9px; }
+.ab-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 0.8rem; font-weight: 600; }
+.ab-label span + span { font-weight: 400; }
+.ab-row { display: flex; }
+.ab-box { flex: 1; min-width: 0; height: 38px; display: flex; align-items: center; gap: 5px; padding: 0 11px; background: #191e23; border: 1px solid #47535f; border-radius: 10px; }
+.ab-box input { flex: 1; width: 100%; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-size: 0.9rem; }
+.ab-box input:disabled { color: #6b7885; }
+.ab-box:has(input:disabled) { border-color: #36404a; }
+.ab-prefix, .ab-suffix { font-size: 0.9rem; }
+.ab-infinity { font-size: 1.4rem; line-height: 1; }
+.ab-badge { width: 17px; height: 13px; display: grid; place-items: center; border: 1px solid #fff; border-radius: 3px; background: var(--accent-red); color: #ffde00; font-size: 0.6rem; }
+.ab-row > .ab-box:not(:last-child) { border-radius: 10px 0 0 10px; }
+.ab-scale { display: flex; align-items: center; width: 88px; background: #323c46; border-radius: 0 10px 10px 0; }
+.ab-scale button { flex: 1; height: 20px; background: transparent; border: none; color: #fff; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.ab-scale button + button { border-left: 1px solid #fff; }
+.ab-advanced { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.ab-advanced input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ab-switch { width: 38px; height: 22px; padding: 2px; border-radius: 999px; background: #47535f; transition: background 0.15s; }
+.ab-switch::after { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.ab-advanced input:checked + .ab-switch { background: #1475e1; }
+.ab-advanced input:checked + .ab-switch::after { transform: translateX(16px); }
+.ab-strategy { gap: 8px; }
+.ab-segment { display: flex; padding: 3px; background: #191e23; border-radius: 10px; }
+.ab-segment button { padding: 0 11px; height: 32px; background: transparent; border: none; border-radius: 8px; color: #fff; font-size: 0.8rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.ab-segment button.active { background: #323c46; }
+.ab-footer { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; padding: 7px 0; background: #222930; }
+#autoBetModal .ab-footer button { padding: 8px; font-size: 0.84rem; border-radius: 9px; }
+.ab-box input::-webkit-inner-spin-button, .ab-box input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ab-box input { appearance: textfield; }

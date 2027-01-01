@@ -5,7 +5,7 @@ import { game, type Strategy } from "./state";
 import { showToast } from "./ui";
 
 let activeIdx = 0;
-let draft: { win: Strategy; loss: Strategy } = { win: "reset", loss: "pct" };
+let draft: { win: Strategy; loss: Strategy } = { win: "reset", loss: "reset" };
 
 function setAutoActive(idx: number, auto: boolean) {
   $(`modeAuto${idx}`).classList.toggle("active", auto);
@@ -14,18 +14,30 @@ function setAutoActive(idx: number, auto: boolean) {
 
 export function setManualMode(idx: number) { setAutoActive(idx, false); }
 
-function syncStrategyUI() {
+const advancedOn = () => input("autoAdvanced").checked;
+
+export function syncAutoModal() {
   (["win", "loss"] as const).forEach((t) => {
     const isReset = draft[t] === "reset";
     $(`${t}ResetBtn`).classList.toggle("active", isReset);
     $(`${t}PctBtn`).classList.toggle("active", !isReset);
-    $(`${t}PctRow`).classList.toggle("show", !isReset);
+    input(`${t}PctInput`).disabled = isReset;
   });
+  ["autoBaseAmount", "autoStopProfit", "autoStopLoss"].forEach((id) => {
+    $(`${id}Total`).textContent = `${(parseFloat(input(id).value) || 0).toFixed(2)} PTS`;
+  });
+  $("autoAdvancedBox").hidden = !advancedOn();
+}
+
+export function scaleBaseAmount(factor: number) {
+  const next = Math.max(1, (parseFloat(input("autoBaseAmount").value) || 1) * factor);
+  input("autoBaseAmount").value = String(+next.toFixed(2));
+  syncAutoModal();
 }
 
 export function setModalStrategy(target: "win" | "loss", mode: Strategy) {
   draft[target] = mode;
-  syncStrategyUI();
+  syncAutoModal();
 }
 
 export function openAutoBetModal(idx: number) {
@@ -40,7 +52,7 @@ export function openAutoBetModal(idx: number) {
   input("lossPctInput").value = String(auto.onLossPct);
   input("autoStopProfit").value = String(auto.stopProfit);
   input("autoStopLoss").value = String(auto.stopLoss);
-  syncStrategyUI();
+  syncAutoModal();
   $("autoStartBtn").textContent = auto.enabled ? "Update Auto Bet" : "Start Auto Bet";
   $("autoBetModal").classList.add("show");
 }
@@ -61,12 +73,12 @@ export function startAutoBetFromModal() {
   auto.currentAmount = auto.baseAmount;
   auto.targetMulti = num("autoTargetMulti", 1.05, 1.5);
   auto.remainingRounds = Math.max(0, parseInt(input("autoRoundsCount").value) || 0);
-  auto.onWinMode = draft.win;
+  auto.onWinMode = advancedOn() ? draft.win : "reset";
   auto.onWinPct = num("winPctInput", 0, 0);
-  auto.onLossMode = draft.loss;
+  auto.onLossMode = advancedOn() ? draft.loss : "reset";
   auto.onLossPct = num("lossPctInput", 0, 0);
-  auto.stopProfit = num("autoStopProfit", 0, 0);
-  auto.stopLoss = num("autoStopLoss", 0, 0);
+  auto.stopProfit = advancedOn() ? num("autoStopProfit", 0, 0) : 0;
+  auto.stopLoss = advancedOn() ? num("autoStopLoss", 0, 0) : 0;
   auto.sessionNet = 0;
 
   input(`entryInput${idx}`).value = String(auto.currentAmount);

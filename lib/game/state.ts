@@ -14,7 +14,7 @@ export const WAIT_DURATION = 12000;
 const createPanel = (stake: number, targetMulti: number): Panel => ({
   state: "idle",
   stake,
-  auto: { enabled: false, baseAmount: stake, currentAmount: stake, targetMulti, remainingRounds: 0, stopProfit: 0, stopLoss: 0, sessionNet: 0, onWinMode: "reset", onWinPct: 50, onLossMode: "pct", onLossPct: 100 },
+  auto: { enabled: false, baseAmount: stake, currentAmount: stake, targetMulti, remainingRounds: 0, stopProfit: 0, stopLoss: 0, sessionNet: 0, onWinMode: "reset", onWinPct: 0, onLossMode: "reset", onLossPct: 0 },
 });
 
 const createState = () => ({

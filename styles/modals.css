@@ -122,28 +122,3 @@
             cursor: pointer;
         }
 
-
-/* Auto Bet: compact bottom drawer, at most half of the screen */
-#autoBetModal { align-items: flex-end; padding: 0; }
-#autoBetModal .auto-modal-card { max-width: 820px; max-height: 50dvh; display: flex; flex-direction: column; border-radius: 16px 16px 0 0; border-bottom: none; }
-#autoBetModal.show .auto-modal-card { animation: drawer-up 0.28s ease-out; }
-@keyframes drawer-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { #autoBetModal.show .auto-modal-card { animation: none; } }
-#autoBetModal .auto-modal-header { padding: 5px 12px; }
-#autoBetModal .auto-modal-header h3 { font-size: 0.9rem; }
-#autoBetModal .anchored-modal-close { width: 26px; height: 26px; min-width: 26px; min-height: 26px; font-size: 0.95rem; }
-#autoBetModal .auto-modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 7px 12px; max-height: none; min-height: 0; }
-#autoBetModal .auto-modal-body > :nth-child(n+3) { grid-column: 1 / -1; }
-#autoBetModal .field-group { gap: 2px; min-width: 0; }
-#autoBetModal .field-label-row { font-size: 0.68rem; gap: 4px; white-space: nowrap; }
-#autoBetModal .field-label-row span:nth-child(2) { display: none; }
-#autoBetModal .field-input { padding: 4px 8px; font-size: 0.82rem; border-radius: 8px; min-width: 0; }
-#autoBetModal .strategy-box { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; padding: 5px 8px; border-radius: 10px; }
-#autoBetModal .strategy-title { grid-column: 1; grid-row: 1; font-size: 0.75rem; }
-#autoBetModal .strategy-toggle { grid-column: 1 / -1; grid-row: 2; gap: 6px; }
-#autoBetModal .strategy-toggle button { padding: 4px; font-size: 0.7rem; border-radius: 8px; }
-#autoBetModal .pct-row { grid-column: 2; grid-row: 1; gap: 4px; }
-#autoBetModal .pct-row .field-input { width: 64px; padding: 1px 6px; font-size: 0.75rem; }
-#autoBetModal .modal-footer-btns { position: sticky; bottom: -7px; margin-top: 0; padding: 4px 0; background: var(--bg-card); gap: 8px; }
-#autoBetModal .btn-secondary, #autoBetModal .btn-primary-blue { padding: 6px; font-size: 0.82rem; border-radius: 9px; }
-#autoBetModal .auto-modal-body > div:nth-child(2) .field-label-row { font-size: 0.59rem; }
