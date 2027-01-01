@@ -59,36 +59,39 @@
             box-shadow: 0 0 8px rgba(229, 5, 57, 0.85);
         }
 
-        /* Stage Background Slider (bottom-left inside stage) */
+        /* Transparent Stage Background Slider (bottom-right inside stage) */
         .stage-slider {
             position: absolute;
-            left: 12px;
+            right: 12px;
             bottom: 10px;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding: 4px 8px;
-            border-radius: 999px;
-            background: rgba(11, 14, 20, 0.74);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            backdrop-filter: none;
             z-index: 6;
         }
 
         .stage-slider-btn {
-            border: none;
+            border: 0;
+            border-bottom: 2px solid transparent;
             background: transparent;
-            color: rgba(226, 232, 240, 0.65);
+            color: rgba(226, 232, 240, 0.68);
             font-size: 0.66rem;
             font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 999px;
+            padding: 3px 2px 4px;
+            border-radius: 0;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: color 0.15s ease, border-color 0.15s ease;
         }
 
         .stage-slider-btn.active {
-            background: rgba(255, 255, 255, 0.16);
+            border-bottom-color: var(--accent-red);
+            background: transparent;
             color: #ffffff;
         }
 
