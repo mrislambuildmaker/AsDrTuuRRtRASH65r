@@ -13,7 +13,7 @@ function fillPills(container: HTMLElement, values: number[]) {
   });
 }
 
-const renderRecentResults = () => fillPills($("recentResultsList"), game.history.slice(0, 6));
+const renderRecentResults = () => fillPills($("recentResultsList"), game.history.slice(0, 27));
 
 export function renderHistory() {
   fillPills($("historyBar"), game.history.slice(0, 6));
