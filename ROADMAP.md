@@ -103,4 +103,4 @@ Any exception to these rules or any change in development order requires the own
 - **Behavior scope:** Static UI component foundation only. Controls remain unwired until separately authorized behavior/game-engine stages; no backend or mock business logic introduced.
 - **Supabase/database:** No Supabase, SQL, migration, table, key, or log operation performed.
 - **Verification:** Source and stylesheet integrity checks passed before commit. Build/runtime checks were not run because dependency installation was not authorized.
-- **Commit:** Pending main-branch verification.
+- **Commit:** `19c0bf9ca82033dc0dcdcdbd8b085ae077e1d97e` (UI component foundation).
