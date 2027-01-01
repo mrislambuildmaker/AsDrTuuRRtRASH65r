@@ -57,15 +57,102 @@ function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowS
     }
     ctx.stroke();
   }
-  if (game.stageSlideIndex > 0) {
-    const aurora = game.stageSlideIndex === 1;
-    const fill = aurora
-      ? ctx.createLinearGradient(0, 0, w, h)
-      : ctx.createRadialGradient(w * 0.5, h * 0.6, 10, w * 0.5, h * 0.6, Math.max(w, h) * 0.7);
-    fill.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${aurora ? 0.07 : 0.09})`);
-    fill.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = fill;
-    ctx.fillRect(0, 0, w, h);
+  // Keep the existing Rays view untouched. Alternate stage effects are drawn
+  // separately in drawScene so they stay clipped to the arena canvas.
+  ctx.restore();
+}
+
+function drawAurora(ctx: CanvasRenderingContext2D, w: number, h: number, nowSec: number) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h);
+  ctx.clip();
+
+  const base = ctx.createLinearGradient(0, 0, w * 0.2, h);
+  base.addColorStop(0, "rgba(35, 5, 22, 0.05)");
+  base.addColorStop(0.48, "rgba(117, 12, 52, 0.19)");
+  base.addColorStop(1, "rgba(8, 4, 16, 0.02)");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, w, h);
+
+  // Slow, layered rose and violet curtains create a soft sky-Aurora motion.
+  for (let band = 0; band < 4; band++) {
+    const phase = nowSec * (0.22 + band * 0.035) + band * 1.7;
+    const centerX = w * (0.16 + band * 0.22) + Math.sin(phase) * w * 0.09;
+    const topY = h * (0.03 + band * 0.025);
+    const bottomY = h * (0.52 + Math.sin(phase * 0.7) * 0.11);
+    const width = w * (0.19 + (band % 2) * 0.08);
+    const curtain = ctx.createLinearGradient(centerX, topY, centerX + width * 0.35, bottomY);
+    curtain.addColorStop(0, "rgba(255, 23, 68, 0)");
+    curtain.addColorStop(0.34, band % 2 === 0 ? "rgba(255, 48, 91, 0.12)" : "rgba(168, 85, 247, 0.10)");
+    curtain.addColorStop(0.7, "rgba(255, 77, 109, 0.07)");
+    curtain.addColorStop(1, "rgba(255, 23, 68, 0)");
+    ctx.beginPath();
+    ctx.moveTo(centerX - width * 0.5, topY);
+    ctx.bezierCurveTo(
+      centerX - width * 0.28 + Math.sin(phase) * 16, h * 0.2,
+      centerX + width * 0.52 + Math.cos(phase * 0.8) * 20, h * 0.34,
+      centerX + width * 0.42, bottomY
+    );
+    ctx.lineTo(centerX + width * 0.82, bottomY);
+    ctx.bezierCurveTo(
+      centerX + width * 0.78, h * 0.31,
+      centerX - width * 0.04, h * 0.19,
+      centerX - width * 0.5, topY
+    );
+    ctx.closePath();
+    ctx.fillStyle = curtain;
+    ctx.shadowColor = band % 2 === 0 ? "rgba(255, 23, 68, 0.28)" : "rgba(168, 85, 247, 0.22)";
+    ctx.shadowBlur = 22;
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawGlacier(ctx: CanvasRenderingContext2D, w: number, h: number, nowSec: number) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h);
+  ctx.clip();
+
+  const haze = ctx.createLinearGradient(0, 0, 0, h);
+  haze.addColorStop(0, "rgba(92, 180, 214, 0.12)");
+  haze.addColorStop(0.55, "rgba(35, 104, 142, 0.07)");
+  haze.addColorStop(1, "rgba(8, 15, 28, 0.02)");
+  ctx.fillStyle = haze;
+  ctx.fillRect(0, 0, w, h);
+
+  // Deterministic falling ice shards: no DOM elements and no particles over the slider.
+  const count = Math.max(18, Math.min(34, Math.round(w / 12)));
+  for (let i = 0; i < count; i++) {
+    const seed = i * 127.1 + 31.7;
+    const x = ((Math.sin(seed) * 43758.5453) % 1 + 1) % 1 * w;
+    const speed = 17 + ((Math.sin(seed * 0.73) + 1) * 0.5) * 27;
+    const size = 2.2 + ((Math.sin(seed * 1.91) + 1) * 0.5) * 3.4;
+    const drift = Math.sin(nowSec * 0.55 + seed) * 7;
+    const y = ((nowSec * speed + ((Math.sin(seed * 2.17) + 1) * 0.5) * h * 1.8) % (h + 18)) - 9;
+    const rotation = nowSec * (0.18 + (i % 4) * 0.06) + seed;
+    const alpha = 0.28 + ((Math.sin(seed * 0.37) + 1) * 0.5) * 0.38;
+
+    ctx.save();
+    ctx.translate(x + drift, y);
+    ctx.rotate(rotation);
+    ctx.beginPath();
+    ctx.moveTo(0, -size * 1.8);
+    ctx.lineTo(size * 0.72, -size * 0.2);
+    ctx.lineTo(size * 0.42, size * 1.35);
+    ctx.lineTo(-size * 0.58, size * 0.72);
+    ctx.lineTo(-size * 0.82, -size * 0.45);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(176, 231, 250, ${alpha})`;
+    ctx.shadowColor = "rgba(91, 205, 245, 0.42)";
+    ctx.shadowBlur = 7;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = `rgba(235, 250, 255, ${alpha * 0.8})`;
+    ctx.lineWidth = 0.7;
+    ctx.stroke();
+    ctx.restore();
   }
   ctx.restore();
 }
@@ -81,6 +168,8 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
   const tier = getSmoothMultiTheme(game.multiplier);
   const [r, g, b] = tier.rgb;
   drawStageGrid(ctx, w, h, nowMs / 1000, tier.rgb);
+  if (game.stageSlideIndex === 1) drawAurora(ctx, w, h, nowMs / 1000);
+  else if (game.stageSlideIndex === 2) drawGlacier(ctx, w, h, nowMs / 1000);
   if (game.gameState !== "FLYING") return;
 
   const progress = Math.min(elapsedSec / 8, 1);
