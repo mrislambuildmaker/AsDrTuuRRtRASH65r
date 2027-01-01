@@ -104,3 +104,11 @@ Any exception to these rules or any change in development order requires the own
 - **Supabase/database:** No Supabase, SQL, migration, table, key, or log operation performed.
 - **Verification:** Source and stylesheet integrity checks passed before commit. Build/runtime checks were not run because dependency installation was not authorized.
 - **Commit:** `19c0bf9ca82033dc0dcdcdbd8b085ae077e1d97e` (UI component foundation).
+
+## Authorized Task Record — 2027-01-01 (GitHub Pages deployment)
+
+- **Requested task:** Fix the deployment problem and deploy the main project to GitHub Pages.
+- **Inspected:** `next.config.ts`, `.github/workflows/validate.yml`, `package.json`, build output.
+- **Changed:** `next.config.ts` (added `basePath`), `.github/workflows/deploy.yml` (new), `ROADMAP.md`.
+- **Verification:** Local production build succeeded and asset URLs use the base path. The live deployment result is shown in GitHub Actions.
+- **Supabase/database:** No operation performed.
