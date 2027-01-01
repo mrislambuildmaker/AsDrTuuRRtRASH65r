@@ -13,13 +13,22 @@
 
         .history-pills-scroll {
             flex: 1;
+            min-width: 0;
             display: flex;
-            gap: 6px;
-            overflow-x: auto;
+            gap: 3px;
+            overflow: hidden;
             scrollbar-width: none;
         }
 
         .history-pills-scroll::-webkit-scrollbar { display: none; }
+
+        .history-pills-scroll .pill {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 2.7px 4px;
+            text-align: center;
+            font-size: 0.65rem;
+        }
 
         .history-arrow-btn {
             flex-shrink: 0;
@@ -60,39 +69,22 @@
             left: 0;
             right: 0;
             max-height: 165px;
+            overflow-y: auto;
             background: rgba(21, 25, 33, 0.98);
             backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 9px 11px;
+            padding: 7px 9px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
             display: none;
             flex-direction: column;
-            gap: 7px;
+            gap: 0;
             z-index: 50;
         }
 
         .recent-results-popover.show { display: flex; }
 
-        .recent-results-header {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-        }
-
-        .recent-results-close {
-            padding: 1px 4px;
-            border: 0;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            line-height: 1;
-            cursor: pointer;
-        }
-
-        .recent-results-close:hover { color: var(--text-main); }
-
-        .recent-results-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .recent-results-list { display: flex; flex-wrap: wrap; gap: 5px; }
 
         /* 6-Tier Multiplier Pills */
         .pill {
