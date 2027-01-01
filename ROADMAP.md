@@ -145,3 +145,12 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Airplane, bright trail stroke/glow, multiplier, grid, Stage border, slider effects, and game behavior unchanged.
 - **Verification:** Re-read the updated source and confirmed the exact gradient stops. No build or live visual test performed.
 - **Commit:** `0d4b79257f0d7fe27df7a6585027beb1bbb12004`.
+
+
+## Authorized Task Record — 2027-01-01 (Recent results UI refinement)
+
+- **Requested task:** Remove the “Recent Results (Last 10)” heading, remove bold styling from result pills, reduce pill size by 10%, show only the latest six results in the game history strip and recent-results popover, and use a styled chevron arrow control.
+- **Inspected:** `ROADMAP.md`, `components/game/HistoryBar.tsx`, `components/game/RecentResultsPopover.tsx`, `lib/game/history.ts`, and `styles/history.css`.
+- **Changed:** The two game UI components, the history renderer's display limits (six latest items), and the history stylesheet (normal font weight, 10% smaller pill typography/padding, SVG chevron with open-state rotation, and a close-only popover header).
+- **Preservation:** Full-history rendering, stored game history, multiplier tier colors, game engine, APIs, and backend/database resources were not changed.
+- **Verification:** Source files were updated on `main`; post-update reread/automated source checks pending. No build, browser visual test, SQL, or Supabase operation performed.
