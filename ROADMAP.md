@@ -359,3 +359,13 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Slot cards, Stage component/background implementation, layout order, all click handlers, betting/game behavior, APIs, and backend/database resources were not changed. The bar remains visual-only; no interactions were added. No SQL, Supabase, logs, or deployment operation performed.
 - **Verification:** Re-fetched all three changed source files from `main`. Confirmed the Slot grid contains only the two Slot components; the bar is a sibling after `ControlsGrid` in `GameTab`; and its CSS uses an opaque standalone background. No build or browser visual test performed.
 - **Commits:** `bd4127bf8ff53a3390f8e65bee6a1652a8c6cc0e` (`ControlsGrid.tsx`); `358addecce48b57a350db706d5b8af33d8a32894` (`GameTab.tsx`); `f16ada9015756a6ba6220848abe21ec2c20cea6d` (`control-panel.css`).
+
+
+## Authorized Task Record — 2027-01-02 (Activity bar moved outside the outer game card)
+
+- **Requested task:** Place the visual-only LIVE BETS / MY BETS / TOP X bar completely outside and independent of the existing outer card containing Header, Result, Stage, and Slots.
+- **Authorization:** Owner explicitly approved this exact placement correction after the previous two placements were incorrect.
+- **Inspected:** Current `ROADMAP.md`, `app/page.tsx`, `components/game/GameTab.tsx`, `components/game/ControlsGrid.tsx`, `styles/control-panel.css`, `styles/layout.css`, `styles/base.css`, and `app/layout.tsx` on `main`. Confirmed the outer card is `.game-main-card` and the prior bar was still rendered inside it through `GameTab`.
+- **Changed:** `components/game/GameTab.tsx` — removed the activity bar markup. `app/page.tsx` — rendered the same bar as a sibling immediately after the closing `.game-main-card` element and before `BottomNav`. `styles/control-panel.css` — made the bar independently sized and styled outside the card; used the adjacent card's active Game tab state to show it only on the Game tab.
+- **Preservation:** The three labels and visual-only behavior are unchanged. No Slot, Stage, Result, Header, betting/game logic, APIs, database, Supabase, SQL, logs, or deployment resources were modified.
+- **Verification:** Post-update source reread and source-level checks required to confirm the bar is outside `.game-main-card`, absent from `GameTab`, and hidden when another tab is active. No build or browser visual test performed.
