@@ -46,8 +46,8 @@ All stages begin as **Not started**. A stage may be marked complete only after i
 |---:|---|---|---|
 | 1 | Repository and project baseline | Inspect repository, confirm main branch, document the agreed project structure and baseline. | Complete |
 | 2 | Supabase project baseline | Confirm the selected Supabase project and inspect relevant existing configuration only when authorized; do not expose or place keys in GitHub/frontend code. | Not started |
-| 3 | Next.js foundation | Establish the approved Next.js setup and `app/` foundation. | In progress — root configuration completed; `app/` foundation remains |
-| 4 | Application and admin foundations | Add only owner-approved website and admin-panel folders, files, shared components, types, and utilities. | Not started |
+| 3 | Next.js foundation | Establish the approved Next.js setup and `app/` foundation. | Complete |
+| 4 | Application and admin foundations | Add only owner-approved website and admin-panel folders, files, shared components, types, and utilities. | In progress — website UI foundation added; admin-panel work not started |
 | 5 | Crash game visual design | Build and verify the requested game interface without implementing game-engine behavior. | Not started |
 | 6 | Supporting website and admin UI | Progressively build owner-approved website and corresponding admin-panel UI/features in sequence, including history, leaderboard, settings, and responsive layouts as requested. | Not started |
 | 7 | Supabase integration for site and admin | Connect only approved frontend/server/admin features while preserving existing data and behavior and keeping secrets server-side. | Not started |
@@ -92,3 +92,15 @@ Do not store unrelated logs, queries, or unnecessary operational details.
 ## Change Control
 
 Any exception to these rules or any change in development order requires the owner's explicit instruction. If a requested task conflicts with a rule in this roadmap, stop and ask for clarification rather than making an assumption.
+
+
+## Authorized Task Record — 2027-01-01 (UI component separation)
+
+- **Requested task:** Separate the supplied Aviator HTML/CSS UI into the approved Next.js App Router component structure on `main`, leaving the existing Game Engine unchanged and outside this stage.
+- **Inspected:** Current `main` tree and `ROADMAP.md`; uploaded `html.file` (81,840 bytes); original HTML body, CSS, and embedded JavaScript boundaries.
+- **Created:** `app/layout.tsx`, `app/page.tsx`; layout, modal, game, tab, and shared markup components; `styles/original.css` and `styles/globals.css`.
+- **Preservation:** Original CSS retained byte-for-byte. Inline event attributes and embedded JavaScript excluded from UI components. No game-engine function copied or modified.
+- **Behavior scope:** Static UI component foundation only. Controls remain unwired until separately authorized behavior/game-engine stages; no backend or mock business logic introduced.
+- **Supabase/database:** No Supabase, SQL, migration, table, key, or log operation performed.
+- **Verification:** Source and stylesheet integrity checks passed before commit. Build/runtime checks were not run because dependency installation was not authorized.
+- **Commit:** Pending main-branch verification.
