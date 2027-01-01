@@ -25,17 +25,24 @@ function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowS
   const [r, g, b] = rgb;
   const flying = game.gameState === "FLYING";
   const step = 28;
-  const waveSpeed = flying ? 1.4 : 0.55;
-  const ampY = flying ? 6.5 : 4.0;
-  const ampX = flying ? 3.5 : 2.0;
+  // Ease speed and height toward their targets, and accumulate phase so the wave never jumps.
+  const wave = game.wave;
+  const dt = wave.last ? Math.min(0.05, nowSec - wave.last) : 0;
+  wave.last = nowSec;
+  const ease = 1 - Math.exp(-dt * 1.8);
+  wave.speed += ((flying ? 2.6 : 0.5) - wave.speed) * ease;
+  wave.ampY += ((flying ? 7.5 : 3.5) - wave.ampY) * ease;
+  wave.ampX += ((flying ? 4 : 2) - wave.ampX) * ease;
+  wave.phase += wave.speed * dt;
+  const { phase, ampY, ampX } = wave;
 
   ctx.save();
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.0255)";
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
   ctx.lineWidth = 1;
   for (let baseY = 0; baseY <= h + step; baseY += step) {
     ctx.beginPath();
-    for (let x = 0; x <= w; x += 14) {
-      const y = baseY + Math.sin(x * 0.022 - nowSec * waveSpeed + baseY * 0.03) * ampY;
+    for (let x = 0; x <= w + 7; x += 7) {
+      const y = baseY + Math.sin(x * 0.022 - phase + baseY * 0.03) * ampY;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -43,8 +50,8 @@ function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowS
   }
   for (let baseX = 0; baseX <= w + step; baseX += step) {
     ctx.beginPath();
-    for (let y = 0; y <= h; y += 14) {
-      const x = baseX + Math.sin(baseX * 0.022 - nowSec * waveSpeed + y * 0.025) * ampX;
+    for (let y = 0; y <= h + 7; y += 7) {
+      const x = baseX + Math.sin(baseX * 0.022 - phase + y * 0.025) * ampX;
       if (y === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }

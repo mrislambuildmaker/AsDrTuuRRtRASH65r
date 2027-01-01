@@ -5,10 +5,8 @@
             height: clamp(220px, 34.8dvh, 372px);
             background-color: #0b0f17;
             background-image:
-                linear-gradient(to right, rgba(148, 163, 184, 0.024) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.024) 1px, transparent 1px),
                 radial-gradient(circle at 50% 62%, rgba(37, 99, 235, 0.12), rgba(6, 8, 13, 0.96) 75%);
-            background-size: 28px 28px, 28px 28px, 100% 100%;
+            background-size: 100% 100%;
             border-radius: 16px;
             border: 1px solid rgba(148, 163, 184, 0.22);
             overflow: hidden;

@@ -28,6 +28,7 @@ const createState = () => ({
   flightStartTime: 0,
   waitStartTime: 0,
   stageSlideIndex: 0,
+  wave: { phase: 0, speed: 0.5, ampY: 3.5, ampX: 2, last: 0 },
   history: [1.45, 3.12, 1.08, 12.4, 2.05, 1.88, 5.6, 1.21, 2.74, 1.62],
   myLogs: [] as { time: string; stake: number; multi: number; won: boolean; result: number }[],
   roundsPlayed: 0,
