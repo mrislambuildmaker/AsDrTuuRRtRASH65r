@@ -24,7 +24,7 @@ export default function ControlPanel({ index, stake, quickAmounts }: ControlPane
                         </div>
                         <div className="quick-amounts">
                             {quickAmounts.map((amount) => (
-                              <button key={amount} onClick={() => setEntry(index, amount)}>{amount.toFixed(2)}</button>
+                              <button key={amount} onClick={() => setEntry(index, amount)}>{amount}</button>
                             ))}
                         </div>
                     </div>
