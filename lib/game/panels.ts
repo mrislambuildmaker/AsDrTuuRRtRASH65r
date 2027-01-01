@@ -27,8 +27,8 @@ export function updatePanelUI(idx: number) {
       label.textContent = "STOP AUTO";
       sub.textContent = `${p.auto.currentAmount.toFixed(2)} BDT`;
     } else {
-      label.textContent = "PLAY";
-      sub.textContent = `${inputVal} BDT`;
+      label.textContent = "BET";
+      sub.textContent = `${inputVal.toFixed(2)} BDT`;
     }
   } else if (p.state === "queued") {
     btn.classList.add("waiting");
@@ -42,7 +42,7 @@ export function updatePanelUI(idx: number) {
 }
 
 function setAmount(idx: number, val: number) {
-  input(`entryInput${idx}`).value = String(val);
+  input(`entryInput${idx}`).value = val.toFixed(2);
   game.panels[idx].auto.baseAmount = val;
   game.panels[idx].auto.currentAmount = val;
   updatePanelUI(idx);
