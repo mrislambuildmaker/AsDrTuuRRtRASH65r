@@ -1,5 +1,4 @@
 import { $ } from "./dom";
-import { showToast } from "./ui";
 
 let audioCtx: AudioContext | null = null;
 let soundEnabled = true;
@@ -33,7 +32,6 @@ export function toggleSound() {
   soundEnabled = !soundEnabled;
   syncSoundUI();
   initAudio();
-  showToast(`Sound ${soundEnabled ? "ON" : "OFF"}`);
 }
 
 export function toggleSoundFromMenu(e: { stopPropagation(): void }) {
