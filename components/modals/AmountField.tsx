@@ -9,7 +9,7 @@ export default function AmountField({ id, label, min, value, children }: AmountF
     <div className="ab-field">
       <div className="ab-label">
         <span>{label}</span>
-        <span id={`${id}Total`}>0.00 PTS</span>
+        <span id={`${id}Total`}>0.00 BDT</span>
       </div>
       <div className="ab-row">
         <div className="ab-box">
