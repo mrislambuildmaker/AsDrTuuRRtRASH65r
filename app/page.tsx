@@ -10,13 +10,14 @@ import RewardsTab from "@/components/tabs/RewardsTab";
 import ProfileTab from "@/components/tabs/ProfileTab";
 import BottomNav from "@/components/layout/BottomNav";
 import GameRuntime from "@/components/game/GameRuntime";
+import LiquidWavesBackground from "@/components/game/LiquidWavesBackground";
 
 export default function HomePage() {
   return (
     <>
       <ToastContainer />
       <div className="game-main-card">
-        <canvas id="mainGridCanvas" aria-hidden="true"></canvas>
+        <LiquidWavesBackground />
         <Header />
         <AnchoredModal />
         <AuthModal />
