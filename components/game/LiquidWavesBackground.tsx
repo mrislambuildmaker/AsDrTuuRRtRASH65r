@@ -14,6 +14,10 @@ export default function LiquidWavesBackground() {
     let w = 0;
     let h = 0;
     let t = 0;
+    let glacierTime = 0;
+    let lastFrame = 0;
+    let moving = false;
+    let glacierActive = false;
     let animationFrame = 0;
 
     function resize() {
@@ -24,6 +28,7 @@ export default function LiquidWavesBackground() {
       canvas!.width = w * dpr;
       canvas!.height = h * dpr;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFrame();
     }
 
     const layers = [
@@ -81,23 +86,95 @@ export default function LiquidWavesBackground() {
       ctx!.shadowBlur = 0;
     }
 
-    function animate() {
-      t += 0.025;
+    function drawGlacier() {
+      const count = Math.max(22, Math.min(36, Math.round(w / 11)));
+      for (let i = 0; i < count; i++) {
+        const seed = i * 127.1 + 31.7;
+        const speed = 72 + ((Math.sin(seed * 0.73) + 1) * 0.5) * 58;
+        const size = 2.2 + ((Math.sin(seed * 1.91) + 1) * 0.5) * 3.8;
+        const delay = (i / count) * 1.8;
+        const elapsed = glacierTime - delay;
+        if (elapsed < 0) continue;
+        const y = ((elapsed * speed) % (h + 28)) - 14;
+        const x = ((Math.sin(seed) * 43758.5453) % 1 + 1) % 1 * w;
+        const drift = Math.sin(glacierTime * 0.8 + seed) * 9;
+        const rotation = glacierTime * (0.28 + (i % 4) * 0.08) + seed;
+        const alpha = 0.34 + ((Math.sin(seed * 0.37) + 1) * 0.5) * 0.42;
+
+        ctx!.save();
+        ctx!.translate(x + drift, y);
+        ctx!.rotate(rotation);
+        ctx!.beginPath();
+        ctx!.moveTo(0, -size * 1.8);
+        ctx!.lineTo(size * 0.72, -size * 0.2);
+        ctx!.lineTo(size * 0.42, size * 1.35);
+        ctx!.lineTo(-size * 0.58, size * 0.72);
+        ctx!.lineTo(-size * 0.82, -size * 0.45);
+        ctx!.closePath();
+        ctx!.fillStyle = `rgba(176, 231, 250, ${alpha})`;
+        ctx!.shadowColor = "rgba(91, 205, 245, 0.55)";
+        ctx!.shadowBlur = 8;
+        ctx!.fill();
+        ctx!.shadowBlur = 0;
+        ctx!.strokeStyle = `rgba(235, 250, 255, ${alpha * 0.9})`;
+        ctx!.lineWidth = 0.8;
+        ctx!.stroke();
+        ctx!.restore();
+      }
+    }
+
+    function drawFrame() {
+      if (!w || !h) return;
       drawBackground();
       layers.forEach((layer, idx) => drawWave(layer, idx));
-      animationFrame = requestAnimationFrame(animate);
+      if (glacierActive) drawGlacier();
+    }
+
+    function render(now: number) {
+      animationFrame = 0;
+      if (moving) t += 0.025;
+      if (glacierActive && lastFrame) glacierTime += Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
+      drawFrame();
+      if (moving || glacierActive) animationFrame = requestAnimationFrame(render);
+      else lastFrame = 0;
+    }
+
+    function ensureAnimation() {
+      if (!animationFrame) animationFrame = requestAnimationFrame(render);
+    }
+
+    function onRoundMotion(event: Event) {
+      moving = Boolean((event as CustomEvent<{ active: boolean }>).detail?.active);
+      if (moving) ensureAnimation();
+      else if (!glacierActive) ensureAnimation();
+    }
+
+    function onStageTheme(event: Event) {
+      const index = (event as CustomEvent<{ index: number }>).detail?.index;
+      glacierActive = index === 2;
+      if (glacierActive) {
+        glacierTime = 0;
+        lastFrame = 0;
+        ensureAnimation();
+      } else if (!moving) {
+        ensureAnimation();
+      }
     }
 
     resize();
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
     observer?.observe(card);
     window.addEventListener("resize", resize);
-    animate();
+    window.addEventListener("game-round-motion", onRoundMotion);
+    window.addEventListener("game-stage-theme", onStageTheme);
 
     return () => {
       cancelAnimationFrame(animationFrame);
       observer?.disconnect();
       window.removeEventListener("resize", resize);
+      window.removeEventListener("game-round-motion", onRoundMotion);
+      window.removeEventListener("game-stage-theme", onStageTheme);
     };
   }, []);
 
