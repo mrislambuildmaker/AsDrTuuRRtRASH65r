@@ -94,8 +94,8 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
   };
 
   const grad = ctx.createLinearGradient(0, targetY, 0, h);
-  grad.addColorStop(0, tier.rgba);
-  grad.addColorStop(0.65, `rgba(${r}, ${g}, ${b}, 0.18)`);
+  grad.addColorStop(0, "rgba(255, 23, 68, 0.30)");
+  grad.addColorStop(0.65, "rgba(255, 23, 68, 0.18)");
   grad.addColorStop(1, "rgba(0, 0, 0, 0)");
   curve();
   ctx.lineTo(targetX, h);
@@ -104,15 +104,15 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
   ctx.fill();
 
   curve();
-  ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.28)`;
+  ctx.strokeStyle = "rgba(255, 23, 68, 0.28)";
   ctx.lineWidth = 9;
   ctx.stroke();
 
   curve();
-  ctx.strokeStyle = tier.color;
+  ctx.strokeStyle = "#ff1744";
   ctx.lineWidth = 3.6;
   ctx.shadowBlur = 14;
-  ctx.shadowColor = tier.color;
+  ctx.shadowColor = "#ff1744";
   ctx.stroke();
   ctx.shadowBlur = 0;
 
