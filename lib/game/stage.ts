@@ -72,21 +72,6 @@ function drawAurora(ctx: CanvasRenderingContext2D, w: number, h: number, nowSec:
   ctx.restore();
 }
 
-function drawGlacier(ctx: CanvasRenderingContext2D, w: number, h: number) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, 0, w, h);
-  ctx.clip();
-
-  const haze = ctx.createLinearGradient(0, 0, 0, h);
-  haze.addColorStop(0, "rgba(92, 180, 214, 0.12)");
-  haze.addColorStop(0.55, "rgba(35, 104, 142, 0.07)");
-  haze.addColorStop(1, "rgba(8, 15, 28, 0.02)");
-  ctx.fillStyle = haze;
-  ctx.fillRect(0, 0, w, h);
-  ctx.restore();
-}
-
 export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
   const canvas = getCanvas();
   const ctx = canvas.getContext("2d")!;
@@ -98,7 +83,6 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
   const tier = getSmoothMultiTheme(game.multiplier);
   const [r, g, b] = tier.rgb;
   if (game.stageSlideIndex === 1) drawAurora(ctx, w, h, nowMs / 1000);
-  else if (game.stageSlideIndex === 2) drawGlacier(ctx, w, h);
   if (game.gameState !== "FLYING") return;
 
   const progress = Math.min(elapsedSec / 8, 1);
