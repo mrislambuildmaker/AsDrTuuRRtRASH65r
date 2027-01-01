@@ -1,6 +1,5 @@
 import { playTone, syncSoundUI } from "./audio";
 import { applyAutoStrategy, queueAutoBetForRound } from "./autobet";
-import { getSmoothMultiTheme } from "./colors";
 import { $ } from "./dom";
 import { closeRecentResults, recordLog, renderHistory } from "./history";
 import { claimActivePanel, updatePanelUI, updatePointsDisplay } from "./panels";
@@ -81,9 +80,8 @@ function tick(now: number) {
     const elapsedSec = (now - game.flightStartTime) / 1000;
     game.multiplier = Math.exp(0.145 * elapsedSec);
     if (game.multiplier >= game.crashPoint) return triggerCrash();
-    const theme = getSmoothMultiTheme(game.multiplier);
     $("multiplierDisplay").textContent = `${game.multiplier.toFixed(2)}x`;
-    $("multiplierDisplay").style.color = theme.color;
+    $("multiplierDisplay").style.color = "#ffffff";
     game.panels.forEach((p, idx) => {
       if (p.state !== "active") return;
       if (p.auto.enabled && game.multiplier >= p.auto.targetMulti) claimActivePanel(idx, p.auto.targetMulti, true);
