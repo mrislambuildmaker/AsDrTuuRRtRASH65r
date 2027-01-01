@@ -136,3 +136,12 @@ Any exception to these rules or any change in development order requires the own
 - **Preservation:** Trail stroke/glow, airplane, multiplier colors, Stage grid, Aurora/Glacier effects, and game behavior were not changed.
 - **Verification:** Re-read source and confirmed the new two gradient stops. No build or live visual test performed.
 - **Commit:** `f7ad59c9b25074952765fc5d5c96d214af5aa836`.
+
+## Authorized Task Record — 2027-01-01 (Dark trail fill matched to Stage)
+
+- **Requested task:** Darken the translucent red fill beneath the airplane trail and blend it with the Stage border/background.
+- **Inspected:** `ROADMAP.md`, `lib/game/stage.ts`, and `styles/game-stage.css`; identified the under-trail fill gradient and Stage background/border colors.
+- **Changed:** `lib/game/stage.ts` — changed only the fill gradient to deep burgundy `rgba(105, 0, 26, 0.62)` / `rgba(105, 0, 26, 0.40)`, fading to transparent Stage-background color `rgba(11, 15, 23, 0)` at the bottom.
+- **Preservation:** Airplane, bright trail stroke/glow, multiplier, grid, Stage border, slider effects, and game behavior unchanged.
+- **Verification:** Re-read the updated source and confirmed the exact gradient stops. No build or live visual test performed.
+- **Commit:** `0d4b79257f0d7fe27df7a6585027beb1bbb12004`.
