@@ -3,7 +3,6 @@ import { $ } from "./dom";
 import { game } from "./state";
 
 const getCanvas = () => $<HTMLCanvasElement>("gameCanvas");
-const getGridCanvas = () => $<HTMLCanvasElement>("mainGridCanvas");
 
 export function setStageSlide(idx: number) {
   game.stageSlideIndex = ((idx % 3) + 3) % 3;
@@ -23,56 +22,6 @@ export function resizeCanvas() {
     ctx.scale(ratio, ratio);
   }
 
-  const gridCanvas = getGridCanvas();
-  const card = gridCanvas.parentElement;
-  if (card && card.offsetWidth > 0) {
-    const rect = card.getBoundingClientRect();
-    gridCanvas.width = rect.width * ratio;
-    gridCanvas.height = rect.height * ratio;
-    const gridCtx = gridCanvas.getContext("2d")!;
-    gridCtx.setTransform(1, 0, 0, 1, 0, 0);
-    gridCtx.scale(ratio, ratio);
-  }
-}
-
-function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowSec: number) {
-  const flying = game.gameState === "FLYING";
-  const step = 28;
-  // Ease speed and height toward their targets, and accumulate phase so the wave never jumps.
-  const wave = game.wave;
-  const dt = wave.last ? Math.min(0.05, nowSec - wave.last) : 0;
-  wave.last = nowSec;
-  const ease = 1 - Math.exp(-dt * 1.25);
-  wave.speed += ((flying ? 3 : 0.8) - wave.speed) * ease;
-  wave.ampY += ((flying ? 7.5 : 3.5) - wave.ampY) * ease;
-  wave.ampX += ((flying ? 4 : 2) - wave.ampX) * ease;
-  wave.phase += wave.speed * dt;
-  const { phase, ampY, ampX } = wave;
-
-  ctx.save();
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
-  ctx.lineWidth = 1;
-  for (let baseY = step; baseY < h - step; baseY += step) {
-    ctx.beginPath();
-    for (let x = 0; x <= w + 7; x += 7) {
-      const y = baseY + Math.sin(x * 0.022 - phase + baseY * 0.03) * ampY;
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  }
-  for (let baseX = step; baseX < w - step; baseX += step) {
-    ctx.beginPath();
-    for (let y = 0; y <= h + 7; y += 7) {
-      const x = baseX + Math.sin(baseX * 0.022 - phase + y * 0.025) * ampX;
-      if (y === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  }
-  // Keep the existing Rays view untouched. Alternate stage effects are drawn
-  // separately in drawScene so they stay clipped to the arena canvas.
-  ctx.restore();
 }
 
 function drawAurora(ctx: CanvasRenderingContext2D, w: number, h: number, nowSec: number) {
@@ -180,14 +129,6 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
 
   const tier = getSmoothMultiTheme(game.multiplier);
   const [r, g, b] = tier.rgb;
-  const gridCanvas = getGridCanvas();
-  const gridCtx = gridCanvas.getContext("2d")!;
-  const gridW = gridCanvas.width / window.devicePixelRatio;
-  const gridH = gridCanvas.height / window.devicePixelRatio;
-  if (gridW && gridH) {
-    gridCtx.clearRect(0, 0, gridW, gridH);
-    drawStageGrid(gridCtx, gridW, gridH, nowMs / 1000);
-  }
   if (game.stageSlideIndex === 1) drawAurora(ctx, w, h, nowMs / 1000);
   else if (game.stageSlideIndex === 2) drawGlacier(ctx, w, h, nowMs / 1000);
   if (game.gameState !== "FLYING") return;
