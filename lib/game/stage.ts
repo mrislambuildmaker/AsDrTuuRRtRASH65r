@@ -21,8 +21,7 @@ export function resizeCanvas() {
   ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
 }
 
-function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowSec: number, rgb: number[]) {
-  const [r, g, b] = rgb;
+function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowSec: number) {
   const flying = game.gameState === "FLYING";
   const step = 28;
   // Ease speed and height toward their targets, and accumulate phase so the wave never jumps.
@@ -167,7 +166,7 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
 
   const tier = getSmoothMultiTheme(game.multiplier);
   const [r, g, b] = tier.rgb;
-  drawStageGrid(ctx, w, h, nowMs / 1000, tier.rgb);
+  drawStageGrid(ctx, w, h, nowMs / 1000);
   if (game.stageSlideIndex === 1) drawAurora(ctx, w, h, nowMs / 1000);
   else if (game.stageSlideIndex === 2) drawGlacier(ctx, w, h, nowMs / 1000);
   if (game.gameState !== "FLYING") return;
