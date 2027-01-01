@@ -29,15 +29,15 @@ function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowS
   const wave = game.wave;
   const dt = wave.last ? Math.min(0.05, nowSec - wave.last) : 0;
   wave.last = nowSec;
-  const ease = 1 - Math.exp(-dt * 1.8);
-  wave.speed += ((flying ? 2.6 : 0.5) - wave.speed) * ease;
+  const ease = 1 - Math.exp(-dt * 2.2);
+  wave.speed += ((flying ? 3 : 0.28) - wave.speed) * ease;
   wave.ampY += ((flying ? 7.5 : 3.5) - wave.ampY) * ease;
   wave.ampX += ((flying ? 4 : 2) - wave.ampX) * ease;
   wave.phase += wave.speed * dt;
   const { phase, ampY, ampX } = wave;
 
   ctx.save();
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.15)";
   ctx.lineWidth = 1;
   for (let baseY = 0; baseY <= h + step; baseY += step) {
     ctx.beginPath();
