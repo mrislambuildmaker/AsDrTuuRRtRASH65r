@@ -182,9 +182,9 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
   };
 
   const grad = ctx.createLinearGradient(0, targetY, 0, h);
-  grad.addColorStop(0, "rgba(190, 0, 36, 0.48)");
-  grad.addColorStop(0.65, "rgba(190, 0, 36, 0.30)");
-  grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+  grad.addColorStop(0, "rgba(105, 0, 26, 0.62)");
+  grad.addColorStop(0.65, "rgba(105, 0, 26, 0.40)");
+  grad.addColorStop(1, "rgba(11, 15, 23, 0)");
   curve();
   ctx.lineTo(targetX, h);
   ctx.closePath();
