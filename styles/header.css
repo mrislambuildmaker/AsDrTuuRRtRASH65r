@@ -8,6 +8,17 @@
             padding: 10px 14px;
             border-bottom: 0;
             position: sticky;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.72);
+            pointer-events: none;
             top: 0;
             z-index: 80;
         }
