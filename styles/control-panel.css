@@ -6,7 +6,7 @@
         }
 
         .control-panel {
-            background: var(--bg-card);
+            background: rgba(21, 25, 33, 0.78);
             border: 1px solid var(--border-color);
             border-radius: 14px;
             padding: 9px 12px;
