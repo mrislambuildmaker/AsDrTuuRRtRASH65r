@@ -19,17 +19,17 @@ export default function ControlPanel({ index, stake, quickAmounts }: ControlPane
                     <div className="panel-left">
                         <div className="stepper">
                             <button onClick={() => adjustEntry(index, -10)}>−</button>
-                            <input type="number" id={`entryInput${index}`} defaultValue="01" min="1" />
+                            <input type="number" id={`entryInput${index}`} defaultValue="1.00" min="1" />
                             <button onClick={() => adjustEntry(index, 10)}>+</button>
                         </div>
                         <div className="quick-amounts">
                             {quickAmounts.map((amount) => (
-                              <button key={amount} onClick={() => setEntry(index, amount)}>{amount}</button>
+                              <button key={amount} onClick={() => setEntry(index, amount)}>{amount.toFixed(2)}</button>
                             ))}
                         </div>
                     </div>
                     <button className="action-btn" id={`actionBtn${index}`} onClick={() => handlePanelAction(index)}>
-                        <span>PLAY</span>
+                        <span>BET</span>
                         <span className="sub-val" id={`btnSub${index}`}>{stake} BDT</span>
                     </button>
                 </div>
