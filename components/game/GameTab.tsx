@@ -14,6 +14,11 @@ export default function GameTab() {
       </div>
       <GameStage />
       <ControlsGrid />
+      <div className="bet-activity-bar" aria-label="Bet activity sections">
+        <div className="bet-activity-item">LIVE BETS</div>
+        <div className="bet-activity-item bet-activity-item-middle">MY BETS</div>
+        <div className="bet-activity-item">TOP X</div>
+      </div>
     </section>
   );
 }
