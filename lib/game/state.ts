@@ -10,6 +10,8 @@ export type Panel = {
 };
 
 export const WAIT_DURATION = 12000;
+export const MIN_BET = 1;
+export const MAX_BET = 5000;
 
 const createPanel = (stake: number, targetMulti: number): Panel => ({
   state: "idle",

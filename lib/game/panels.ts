@@ -2,7 +2,7 @@ import { initAudio, playTone } from "./audio";
 import { applyAutoStrategy, stopAutoBet } from "./autobet";
 import { $, input } from "./dom";
 import { recordLog } from "./history";
-import { game } from "./state";
+import { game, MAX_BET, MIN_BET } from "./state";
 import { showToast } from "./ui";
 
 export function updatePointsDisplay() { $("totalPoints").textContent = game.points.toFixed(2); }
@@ -17,8 +17,7 @@ export function updatePanelUI(idx: number) {
 
   badge.classList.toggle("active", p.auto.enabled);
   if (p.auto.enabled) {
-    const rem = p.auto.remainingRounds > 0 ? `${p.auto.remainingRounds} left` : "∞";
-    badge.textContent = `AUTO • ${p.auto.targetMulti.toFixed(2)}x • ${rem}`;
+    badge.textContent = p.auto.remainingRounds > 0 ? `${p.auto.remainingRounds} left` : "∞";
   }
 
   btn.className = "action-btn";
@@ -26,7 +25,7 @@ export function updatePanelUI(idx: number) {
     if (p.auto.enabled) {
       btn.classList.add("auto-running");
       label.textContent = "STOP AUTO";
-      sub.textContent = `${p.auto.currentAmount.toFixed(0)} PTS`;
+      sub.textContent = `${p.auto.currentAmount.toFixed(2)} PTS`;
     } else {
       label.textContent = "PLAY";
       sub.textContent = `${inputVal} PTS`;
@@ -34,7 +33,7 @@ export function updatePanelUI(idx: number) {
   } else if (p.state === "queued") {
     btn.classList.add("waiting");
     label.textContent = "CANCEL";
-    sub.textContent = `${p.stake.toFixed(0)} PTS`;
+    sub.textContent = `${p.stake.toFixed(2)} PTS`;
   } else {
     btn.classList.add("cashout");
     label.textContent = "CLAIM";
@@ -50,7 +49,7 @@ function setAmount(idx: number, val: number) {
 }
 
 export function adjustEntry(idx: number, delta: number) {
-  setAmount(idx, Math.max(1, (parseInt(input(`entryInput${idx}`).value) || 1) + delta));
+  setAmount(idx, Math.min(MAX_BET, Math.max(MIN_BET, (parseFloat(input(`entryInput${idx}`).value) || 0) + delta)));
 }
 
 export const setEntry = setAmount;
@@ -71,18 +70,22 @@ export function claimActivePanel(idx: number, claimMulti: number, isAutoClaim = 
 export function handlePanelAction(idx: number) {
   initAudio();
   const p = game.panels[idx];
-  const inputVal = parseFloat(input(`entryInput${idx}`).value) || 1;
+  const inputVal = parseFloat(input(`entryInput${idx}`).value) || 0;
   if (p.auto.enabled && p.state === "idle") { stopAutoBet(idx, "Auto Bet Stopped"); return; }
   if (p.state === "idle") {
+    if (inputVal < MIN_BET) { showToast(`Minimum bet is ${MIN_BET} PTS`); return; }
+    if (inputVal > MAX_BET) { showToast(`Maximum bet is ${MAX_BET} PTS`); return; }
     if (inputVal > game.points) { showToast("Not enough points!"); return; }
     p.stake = inputVal;
     p.state = "queued";
     playTone(440, "sine", 0.1);
+    showToast(`Bet accepted: ${p.stake.toFixed(2)} PTS`);
     if (game.gameState === "WAITING") { game.points -= p.stake; updatePointsDisplay(); }
   } else if (p.state === "queued") {
     if (game.gameState === "WAITING") { game.points += p.stake; updatePointsDisplay(); }
     p.state = "idle";
     playTone(300, "sine", 0.1);
+    showToast(`Bet cancelled: ${p.stake.toFixed(2)} PTS`);
   } else if (game.gameState === "FLYING") {
     claimActivePanel(idx, game.multiplier);
   }

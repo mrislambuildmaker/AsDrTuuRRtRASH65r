@@ -21,3 +21,10 @@
             color: #4ade80;
         }
 
+
+/* Full-width capsule with the same side spacing as the game stage */
+.toast-container { width: min(820px, 100%); padding: 0 10px; }
+.toast { width: 100%; text-align: center; animation: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.toast.hide { animation: toast-out 0.4s ease-in forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(-14px) scale(0.96); } }

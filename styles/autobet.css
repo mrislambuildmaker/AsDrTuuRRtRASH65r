@@ -18,7 +18,7 @@
 .ab-box:has(input:disabled) { border-color: #36404a; }
 .ab-prefix, .ab-suffix { font-size: 0.9rem; }
 .ab-infinity { font-size: 1.4rem; line-height: 1; }
-.ab-badge { width: 17px; height: 13px; display: grid; place-items: center; border: 1px solid #fff; border-radius: 3px; background: var(--accent-red); color: #ffde00; font-size: 0.6rem; }
+.ab-badge { width: 20px; height: 12px; border-radius: 2px; background: radial-gradient(circle at 45% 50%, #f42a41 0 3.9px, #006a4e 4.4px); }
 .ab-row > .ab-box:not(:last-child) { border-radius: 10px 0 0 10px; }
 .ab-scale { display: flex; align-items: center; width: 88px; background: #323c46; border-radius: 0 10px 10px 0; }
 .ab-scale button { flex: 1; height: 20px; background: transparent; border: none; color: #fff; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
@@ -37,3 +37,24 @@
 #autoBetModal .ab-footer button { padding: 8px; font-size: 0.84rem; border-radius: 9px; }
 .ab-box input::-webkit-inner-spin-button, .ab-box input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .ab-box input { appearance: textfield; }
+
+/* Fit the whole form on a phone screen without scrolling; use the home page colours */
+#autoBetModal .auto-modal-card { max-height: 100dvh; background: var(--bg-card); border: 1px solid var(--border-color); border-bottom: none; }
+#autoBetModal .auto-modal-header { padding: 3px 10px; background: var(--bg-panel); border-color: var(--border-color); }
+#autoBetModal .auto-modal-body { padding: 6px 10px 0; color: var(--text-muted); }
+.ab-field { margin-bottom: 5px; }
+.ab-label { margin-bottom: 2px; font-size: 0.72rem; line-height: 1.25; }
+.ab-box { height: 32px; background: var(--bg-dark); border-color: var(--border-color); }
+.ab-box:has(input:disabled) { border-color: var(--border-color); opacity: 0.6; }
+.ab-box input { font-size: 0.84rem; }
+.ab-scale { background: var(--bg-panel); border: 1px solid var(--border-color); border-left: none; }
+.ab-scale button + button { border-color: var(--border-color); }
+.ab-advanced { margin-bottom: 5px; font-size: 0.72rem; }
+.ab-switch { background: var(--border-color); }
+.ab-advanced input:checked + .ab-switch { background: var(--accent-green); }
+.ab-segment { padding: 2px; background: var(--bg-dark); border: 1px solid var(--border-color); }
+.ab-segment button { height: 26px; font-size: 0.74rem; color: var(--text-muted); }
+.ab-segment button.active { background: var(--bg-panel); color: var(--text-main); }
+.ab-footer { background: var(--bg-card); padding: 4px 0 8px; }
+#autoBetModal .ab-footer .btn-secondary { background: var(--accent-red); border-color: var(--accent-red); }
+#autoBetModal .ab-footer .btn-primary-blue { background: var(--accent-green); box-shadow: 0 3px 0 #1b7430; }

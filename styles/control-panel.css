@@ -172,3 +172,10 @@
 .quick-amounts button { padding: 2px 0; font-size: 0.7rem; border-radius: 7px; }
 .control-panel .action-btn { font-size: 1.05rem; border-radius: 10px; }
 .control-panel .action-btn span.sub-val { font-size: 0.75rem; }
+
+/* Slot height must not change while Auto Bet runs */
+.panel-top-bar { min-width: 0; gap: 3px; }
+.mode-switch { flex-shrink: 0; }
+.mode-switch button { white-space: nowrap; padding: 2px 7px; }
+.autobet-badge { min-width: 0; overflow: hidden; white-space: nowrap; font-size: 0.56rem; padding: 2px 4px; }
+.control-panel .action-btn { min-width: 0; white-space: nowrap; }

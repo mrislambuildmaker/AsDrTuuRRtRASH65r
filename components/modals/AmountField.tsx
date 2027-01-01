@@ -15,7 +15,7 @@ export default function AmountField({ id, label, min, value, children }: AmountF
         <div className="ab-box">
           <span className="ab-prefix">P</span>
           <input type="number" id={id} defaultValue={value} min={min} onInput={syncAutoModal} />
-          <span className="ab-badge">★</span>
+          <span className="ab-badge" role="img" aria-label="Bangladesh flag" />
         </div>
         {children}
       </div>

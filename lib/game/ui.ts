@@ -14,7 +14,9 @@ export function showToast(text: string) {
   toast.className = "toast";
   toast.textContent = text;
   $("toastContainer").appendChild(toast);
-  setTimeout(() => toast.remove(), 2500);
+  while ($("toastContainer").children.length > 2) $("toastContainer").firstElementChild!.remove();
+  setTimeout(() => toast.classList.add("hide"), 2200);
+  setTimeout(() => toast.remove(), 2600);
 }
 
 export function syncMenuScale() {

@@ -1,7 +1,7 @@
 import { initAudio } from "./audio";
 import { $, input } from "./dom";
 import { updatePanelUI, updatePointsDisplay } from "./panels";
-import { game, type Strategy } from "./state";
+import { game, MAX_BET, MIN_BET, type Strategy } from "./state";
 import { showToast } from "./ui";
 
 let activeIdx = 0;
@@ -30,7 +30,7 @@ export function syncAutoModal() {
 }
 
 export function scaleBaseAmount(factor: number) {
-  const next = Math.max(1, (parseFloat(input("autoBaseAmount").value) || 1) * factor);
+  const next = Math.min(MAX_BET, Math.max(MIN_BET, (parseFloat(input("autoBaseAmount").value) || MIN_BET) * factor));
   input("autoBaseAmount").value = String(+next.toFixed(2));
   syncAutoModal();
 }
@@ -45,7 +45,7 @@ export function openAutoBetModal(idx: number) {
   const auto = game.panels[idx].auto;
   draft = { win: auto.onWinMode, loss: auto.onLossMode };
   $("autoModalTitle").textContent = `Auto Bet — Card ${idx + 1}`;
-  input("autoBaseAmount").value = String(auto.baseAmount);
+  input("autoBaseAmount").value = auto.enabled ? String(auto.baseAmount) : String(parseFloat(input(`entryInput${idx}`).value) || MIN_BET);
   input("autoTargetMulti").value = String(auto.targetMulti);
   input("autoRoundsCount").value = String(auto.remainingRounds);
   input("winPctInput").value = String(auto.onWinPct);
@@ -61,7 +61,28 @@ export function closeAutoBetModal() { $("autoBetModal").classList.remove("show")
 
 const num = (id: string, min: number, fallback: number) => Math.max(min, parseFloat(input(id).value) || fallback);
 
+function formError() {
+  const value = (id: string) => (input(id).value.trim() === "" ? NaN : Number(input(id).value));
+  const base = value("autoBaseAmount");
+  if (!(base >= MIN_BET)) return `Minimum bet is ${MIN_BET} PTS`;
+  if (base > MAX_BET) return `Maximum bet is ${MAX_BET} PTS`;
+  const held = game.panels[activeIdx];
+  const refund = held.state === "queued" && game.gameState === "WAITING" ? held.stake : 0;
+  if (base > game.points + refund) return "Not enough points!";
+  const rounds = value("autoRoundsCount");
+  if (!Number.isInteger(rounds) || rounds < 0) return "Number of bets must be 0 or a whole number";
+  if (!(value("autoTargetMulti") >= 1.05)) return "Auto claim must be at least 1.05x";
+  if (!advancedOn()) return "";
+  if (draft.win === "pct" && !(value("winPctInput") > 0)) return "Enter the On Win increase %";
+  if (draft.loss === "pct" && !(value("lossPctInput") > 0)) return "Enter the On Loss increase %";
+  if (!(value("autoStopProfit") >= 0)) return "Stop on Profit cannot be negative";
+  if (!(value("autoStopLoss") >= 0)) return "Stop on Loss cannot be negative";
+  return "";
+}
+
 export function startAutoBetFromModal() {
+  const error = formError();
+  if (error) return showToast(error);
   initAudio();
   const idx = activeIdx;
   const p = game.panels[idx];
@@ -110,11 +131,12 @@ export function queueAutoBetForRound(idx: number) {
   if (!auto.enabled || p.state !== "idle") return;
   if (auto.stopProfit > 0 && auto.sessionNet >= auto.stopProfit) return stopAutoBet(idx, "Stop on Profit Reached");
   if (auto.stopLoss > 0 && Math.abs(Math.min(0, auto.sessionNet)) >= auto.stopLoss) return stopAutoBet(idx, "Stop on Loss Reached");
+  if (auto.currentAmount > MAX_BET) return stopAutoBet(idx, "Maximum Bet Reached");
   if (game.points < auto.currentAmount) return stopAutoBet(idx, "Insufficient Points");
   p.stake = auto.currentAmount;
   p.state = "queued";
   game.points -= p.stake;
-  input(`entryInput${idx}`).value = p.stake.toFixed(0);
+  input(`entryInput${idx}`).value = p.stake.toFixed(2).replace(/\.00$/, "");
   updatePointsDisplay();
 }
 
@@ -129,5 +151,5 @@ export function applyAutoStrategy(idx: number, won: boolean, netDelta: number) {
     auto.remainingRounds -= 1;
     if (auto.remainingRounds <= 0) return stopAutoBet(idx, "Completed Target Rounds");
   }
-  input(`entryInput${idx}`).value = auto.currentAmount.toFixed(0);
+  input(`entryInput${idx}`).value = auto.currentAmount.toFixed(2).replace(/\.00$/, "");
 }

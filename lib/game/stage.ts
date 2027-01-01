@@ -9,15 +9,6 @@ export function setStageSlide(idx: number) {
   document.querySelectorAll("#stageSlider .stage-slider-btn").forEach((btn, i) => btn.classList.toggle("active", i === game.stageSlideIndex));
 }
 
-export function updateStageHud() {
-  const chip = $("stageStatusChip");
-  chip.classList.remove("live", "crashed");
-  if (game.gameState === "FLYING") chip.classList.add("live");
-  if (game.gameState === "CRASHED") chip.classList.add("crashed");
-  $("stageStatusText").textContent = game.gameState === "FLYING" ? "IN FLIGHT" : game.gameState === "CRASHED" ? "CRASHED" : "STANDBY";
-  $("stageRoundChip").textContent = `ROUND #${String(game.roundNumber).padStart(3, "0")}`;
-}
-
 export function resizeCanvas() {
   const canvas = getCanvas();
   const parent = canvas.parentElement;

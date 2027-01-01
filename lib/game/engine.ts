@@ -4,7 +4,7 @@ import { getSmoothMultiTheme } from "./colors";
 import { $ } from "./dom";
 import { closeRecentResults, recordLog, renderHistory } from "./history";
 import { claimActivePanel, updatePanelUI, updatePointsDisplay } from "./panels";
-import { drawScene, resizeCanvas, updateStageHud } from "./stage";
+import { drawScene, resizeCanvas } from "./stage";
 import { game, resetState, WAIT_DURATION } from "./state";
 import { closeAnchoredModal, closeHamburgerMenu, syncMenuScale } from "./ui";
 
@@ -18,8 +18,6 @@ function generateCrashPoint() {
 
 function startWaiting() {
   game.gameState = "WAITING";
-  updateStageHud();
-  $("gameStage").style.borderColor = "rgba(148, 163, 184, 0.22)";
   game.waitStartTime = performance.now();
   game.multiplier = 1;
   const multi = $("multiplierDisplay");
@@ -40,7 +38,6 @@ function startWaiting() {
 
 function startFlight() {
   game.gameState = "FLYING";
-  updateStageHud();
   game.flightStartTime = performance.now();
   game.crashPoint = generateCrashPoint();
   $("statusLabel").textContent = "";
@@ -54,8 +51,6 @@ function startFlight() {
 
 function triggerCrash() {
   game.gameState = "CRASHED";
-  updateStageHud();
-  $("gameStage").style.borderColor = "rgba(229, 5, 57, 0.45)";
   game.multiplier = game.crashPoint;
   $("multiplierDisplay").textContent = `${game.multiplier.toFixed(2)}x`;
   $("multiplierDisplay").classList.add("crashed");
@@ -89,7 +84,6 @@ function tick(now: number) {
     const theme = getSmoothMultiTheme(game.multiplier);
     $("multiplierDisplay").textContent = `${game.multiplier.toFixed(2)}x`;
     $("multiplierDisplay").style.color = theme.color;
-    $("gameStage").style.borderColor = `rgba(${theme.rgb.join(", ")}, 0.36)`;
     game.panels.forEach((p, idx) => {
       if (p.state !== "active") return;
       if (p.auto.enabled && game.multiplier >= p.auto.targetMulti) claimActivePanel(idx, p.auto.targetMulti, true);
