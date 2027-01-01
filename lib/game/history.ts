@@ -13,10 +13,10 @@ function fillPills(container: HTMLElement, values: number[]) {
   });
 }
 
-const renderRecentResults = () => fillPills($("recentResultsList"), game.history.slice(0, 10));
+const renderRecentResults = () => fillPills($("recentResultsList"), game.history.slice(0, 6));
 
 export function renderHistory() {
-  fillPills($("historyBar"), game.history.slice(0, 18));
+  fillPills($("historyBar"), game.history.slice(0, 6));
   if ($("recentResultsPopover").classList.contains("show")) renderRecentResults();
 }
 
