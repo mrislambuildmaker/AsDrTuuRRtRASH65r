@@ -153,3 +153,11 @@
 
         .action-btn span.sub-val { font-size: 0.8rem; font-weight: 700; opacity: 0.95; }
 
+
+/* PLAY button spans the full height of its slot card */
+.control-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(124px, 0.9fr); column-gap: 10px; }
+.panel-top-bar { grid-column: 1; grid-row: 1; }
+.panel-main-row { display: contents; }
+.panel-left { grid-column: 1; grid-row: 2; }
+.control-panel .action-btn { grid-column: 2; grid-row: 1 / span 2; height: auto; align-self: stretch; margin-bottom: 3px; font-size: 1.25rem; }
+.control-panel .action-btn span.sub-val { font-size: 0.9rem; }
