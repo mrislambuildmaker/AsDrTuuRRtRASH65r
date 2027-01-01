@@ -3,6 +3,7 @@ import { $ } from "./dom";
 import { game } from "./state";
 
 const getCanvas = () => $<HTMLCanvasElement>("gameCanvas");
+const getGridCanvas = () => $<HTMLCanvasElement>("mainGridCanvas");
 
 export function setStageSlide(idx: number) {
   game.stageSlideIndex = ((idx % 3) + 3) % 3;
@@ -10,15 +11,28 @@ export function setStageSlide(idx: number) {
 }
 
 export function resizeCanvas() {
+  const ratio = window.devicePixelRatio || 1;
   const canvas = getCanvas();
-  const parent = canvas.parentElement;
-  if (!parent || parent.offsetWidth === 0) return;
-  const rect = parent.getBoundingClientRect();
-  canvas.width = rect.width * window.devicePixelRatio;
-  canvas.height = rect.height * window.devicePixelRatio;
-  const ctx = canvas.getContext("2d")!;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  const stageParent = canvas.parentElement;
+  if (stageParent && stageParent.offsetWidth > 0) {
+    const rect = stageParent.getBoundingClientRect();
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+    const ctx = canvas.getContext("2d")!;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(ratio, ratio);
+  }
+
+  const gridCanvas = getGridCanvas();
+  const card = gridCanvas.parentElement;
+  if (card && card.offsetWidth > 0) {
+    const rect = card.getBoundingClientRect();
+    gridCanvas.width = rect.width * ratio;
+    gridCanvas.height = rect.height * ratio;
+    const gridCtx = gridCanvas.getContext("2d")!;
+    gridCtx.setTransform(1, 0, 0, 1, 0, 0);
+    gridCtx.scale(ratio, ratio);
+  }
 }
 
 function drawStageGrid(ctx: CanvasRenderingContext2D, w: number, h: number, nowSec: number) {
@@ -166,7 +180,14 @@ export function drawScene(elapsedSec = 0, nowMs = performance.now()) {
 
   const tier = getSmoothMultiTheme(game.multiplier);
   const [r, g, b] = tier.rgb;
-  drawStageGrid(ctx, w, h, nowMs / 1000);
+  const gridCanvas = getGridCanvas();
+  const gridCtx = gridCanvas.getContext("2d")!;
+  const gridW = gridCanvas.width / window.devicePixelRatio;
+  const gridH = gridCanvas.height / window.devicePixelRatio;
+  if (gridW && gridH) {
+    gridCtx.clearRect(0, 0, gridW, gridH);
+    drawStageGrid(gridCtx, gridW, gridH, nowMs / 1000);
+  }
   if (game.stageSlideIndex === 1) drawAurora(ctx, w, h, nowMs / 1000);
   else if (game.stageSlideIndex === 2) drawGlacier(ctx, w, h, nowMs / 1000);
   if (game.gameState !== "FLYING") return;
