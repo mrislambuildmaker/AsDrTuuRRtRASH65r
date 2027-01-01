@@ -257,3 +257,13 @@ Any exception to these rules or any change in development order requires the own
 - **Changed:** `lib/game/stage.ts` — removed only the Glacier-specific Stage haze/overlay; Glacier falling particles remain in the shared Liquid Waves background component. `styles/header.css` — changed the divider to 0.5px, inset it 24px from both sides, and applied transparent edge fades.
 - **Preservation:** Liquid Waves drawing/animation, Glacier snowfall, Rays/Aurora behavior, Header content, and game/betting logic remain unchanged. No database, SQL, Supabase, or deployment operation performed.
 - **Verification:** Source-level guards matched the exact prior Glacier overlay and divider blocks before editing. Post-update reread/build/browser visual verification pending.
+
+
+## Authorized Task Record — 2027-01-02 (Flat inset Header divider)
+
+- **Requested task:** Keep the thin white divider below the Header flat and straight, with both ends inset farther inside the screen.
+- **Inspected:** Current `ROADMAP.md`, `styles/header.css`, and `styles/layout.css` on `main`; verified the divider is the `header::after` pseudo-element.
+- **Changed:** `styles/header.css` only for UI — moved the divider inset from 24px to 28px on both sides, retained its 0.5px thickness and subtle faded ends, and explicitly removed border radius and shadow so it remains flat.
+- **Preservation:** Header content/layout, Liquid Waves background, Result/Stage, controls, game behavior, and backend resources were not changed. No SQL, Supabase, logs, or deployment operation performed.
+- **Verification:** Exact prior CSS block matched before replacement; updated `styles/header.css` was fetched again and the new inset/flat styling confirmed. No build or browser visual test performed.
+- **Commit:** `c7e553049b929dbf8960d5d3b8aa1d6c38748913`.
