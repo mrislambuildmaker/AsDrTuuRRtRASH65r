@@ -1,21 +1,33 @@
         /* Compact Anchored Modal (+15% matching scale) */
         .anchored-modal {
             position: fixed;
-            top: 60px;
-            right: 14px;
-            width: min(390px, calc(100vw - 24px));
-            max-height: min(520px, calc(100dvh - 92px));
+            top: 0;
+            left: 50%;
+            right: auto;
+            width: min(820px, 100vw);
+            max-height: min(76dvh, calc(100dvh - 8px));
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 15px;
+            border-top: 0;
+            border-radius: 0 0 16px 16px;
             box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75);
-            display: none;
+            display: flex;
             flex-direction: column;
             overflow: hidden;
             z-index: 130;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -105%);
+            transition: transform 360ms cubic-bezier(.2,.8,.2,1), opacity 240ms ease, visibility 360ms;
         }
 
-        .anchored-modal.show { display: flex; }
+        .anchored-modal.show {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+        }
 
         .anchored-modal-header {
             display: flex;
@@ -62,9 +74,9 @@
             font-weight: 700;
         }
 
-        .rules-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .rules-stack {
+            display: flex;
+            flex-direction: column;
             gap: calc(8px * var(--ui-scale));
         }
 
@@ -171,7 +183,6 @@
         .rule-term { display: block; }
 
         @media (max-width: 360px) {
-            .rules-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
             .rule-card { padding: 8px; }
             .rule-value { font-size: calc(15px * var(--ui-scale)); }
         }
