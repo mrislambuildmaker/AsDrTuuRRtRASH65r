@@ -22,6 +22,15 @@ export default function BottomNav() {
         </span>
         <span>Rewards</span>
     </button>
+    <button type="button" className="nav-item" aria-label="Wallets">
+        <span className="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="6" width="18" height="15" rx="2"/>
+                <path d="M3 9h18M16 14h.01M7 6V4h11"/>
+            </svg>
+        </span>
+        <span>Wallets</span>
+    </button>
     <button onClick={(e) => switchTab("profile", e.currentTarget)} className="nav-item">
         <span className="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">
