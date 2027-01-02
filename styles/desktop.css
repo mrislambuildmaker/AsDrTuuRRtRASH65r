@@ -1,0 +1,19 @@
+/* Desktop and "desktop mode": one centred column, slots side by side. Phones are unaffected. */
+@media (min-width: 900px) {
+  .game-main-card { width: min(calc(100% - 24px), 1100px); margin-inline: auto; }
+  .app-container { max-width: none; }
+  .tab-view#tab-game { width: 100%; margin-inline: 0; gap: 8px; }
+  #tab-game .game-stage { height: clamp(300px, 48dvh, 440px); }
+  #tab-game .controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #tab-game .mode-switch button { font-size: 0.86rem; padding: 4px 12px; }
+  #tab-game .stepper button { height: 30px; width: 34px; }
+  #tab-game .stepper input { font-size: 1.05rem; }
+  #tab-game .quick-amounts button { font-size: 0.86rem; padding: 5px 0; }
+  #tab-game .action-btn { font-size: 1.35rem; }
+  #tab-game .stage-slider-btn { font-size: 0.8rem; padding: 4px 10px; }
+  .history-pills-scroll .pill { font-size: 0.86rem; }
+  .bet-activity-bar { width: min(calc(100% - 24px), 1100px); margin-inline: auto; }
+  .bet-activity-item { font-size: 0.82rem; min-height: 44px; }
+  .bottom-nav { padding-inline: max(0px, calc((100% - 1100px) / 2)); }
+  .nav-item { font-size: 0.84rem; }
+}
