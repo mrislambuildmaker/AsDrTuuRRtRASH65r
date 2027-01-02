@@ -239,3 +239,6 @@
     border-left: 1px solid rgba(190, 199, 219, 0.13);
     background: rgba(255, 255, 255, 0.035);
 }
+
+/* Activity bar: flat and edge to edge */
+.bet-activity-bar { width: 100%; margin-inline: 0; border-inline: none; border-radius: 0; }
