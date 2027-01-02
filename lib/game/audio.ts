@@ -3,10 +3,12 @@ import { $ } from "./dom";
 let soundEnabled = true;
 let audioCtx: AudioContext | null = null;
 let gameTabActive = true;
+let pageActive = true;
 let backgroundAudio: HTMLAudioElement | null = null;
 let flyingAudio: HTMLAudioElement | null = null;
 let crashAudio: HTMLAudioElement | null = null;
 let unlockListenerAttached = false;
+let pageActivityListenersAttached = false;
 
 function unlockBackgroundPlayback() {
   window.removeEventListener("pointerdown", unlockBackgroundPlayback);
@@ -35,16 +37,59 @@ export function initAudio() {
     crashAudio = new Audio("/AsDrTuuRRtRASH65r/audio/crash.mp3");
     crashAudio.preload = "auto";
   }
+  pageActive = document.visibilityState === "visible";
+  if (!pageActivityListenersAttached) {
+    document.addEventListener("visibilitychange", handlePageVisibilityChange);
+    window.addEventListener("pagehide", handlePageHide);
+    window.addEventListener("pageshow", handlePageShow);
+    pageActivityListenersAttached = true;
+  }
   if (!unlockListenerAttached) {
     window.addEventListener("pointerdown", unlockBackgroundPlayback);
     window.addEventListener("keydown", unlockBackgroundPlayback);
     unlockListenerAttached = true;
   }
+  syncAudioPlayback();
+}
+
+function stopAllAudio() {
+  backgroundAudio?.pause();
+  flyingAudio?.pause();
+  crashAudio?.pause();
+}
+
+function handlePageVisibilityChange() {
+  pageActive = document.visibilityState === "visible";
+  syncAudioPlayback();
+}
+
+function handlePageHide() {
+  pageActive = false;
+  syncAudioPlayback();
+}
+
+function handlePageShow() {
+  pageActive = document.visibilityState === "visible";
+  syncAudioPlayback();
+}
+
+function syncAudioPlayback() {
+  if (!soundEnabled || !gameTabActive || !pageActive) {
+    stopAllAudio();
+    if (audioCtx && audioCtx.state !== "closed") {
+      void audioCtx.suspend().catch(() => {});
+    }
+    return;
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    void audioCtx.resume().catch(() => {});
+  }
+  syncBackgroundMusic();
 }
 
 function syncBackgroundMusic() {
   if (!backgroundAudio) return;
-  if (!soundEnabled || !gameTabActive) {
+  if (!soundEnabled || !gameTabActive || !pageActive) {
     backgroundAudio.pause();
     return;
   }
@@ -58,11 +103,11 @@ function syncBackgroundMusic() {
 export function setGameTabActive(active: boolean) {
   gameTabActive = active;
   initAudio();
-  syncBackgroundMusic();
+  syncAudioPlayback();
 }
 
 export function playFlyingSound() {
-  if (!soundEnabled) return;
+  if (!soundEnabled || !gameTabActive || !pageActive) return;
   initAudio();
   if (!flyingAudio) return;
   flyingAudio.pause();
@@ -71,7 +116,7 @@ export function playFlyingSound() {
 }
 
 export function playCrashSound() {
-  if (!soundEnabled) return;
+  if (!soundEnabled || !gameTabActive || !pageActive) return;
   initAudio();
   if (!crashAudio) return;
   crashAudio.pause();
@@ -80,7 +125,7 @@ export function playCrashSound() {
 }
 
 export function playTone(freq: number, type: OscillatorType, duration: number, vol = 0.08) {
-  if (!soundEnabled || !audioCtx) return;
+  if (!soundEnabled || !gameTabActive || !pageActive || !audioCtx) return;
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.type = type;
@@ -109,7 +154,7 @@ export function toggleSound() {
     flyingAudio?.pause();
     crashAudio?.pause();
   } else {
-    syncBackgroundMusic();
+    syncAudioPlayback();
   }
 }
 
