@@ -1,6 +1,7 @@
 import { $, input } from "./dom";
 import { closeRecentResults, renderFullHistory } from "./history";
 import { resizeCanvas } from "./stage";
+import { setGameTabActive } from "./audio";
 
 const infoCard = (label: string, value: string, detail: string, tone = "neutral") =>
   `<div class="rule-card rule-${tone}"><span class="rule-label">${label}</span><strong class="rule-value">${value}</strong><span class="rule-detail">${detail}</span></div>`;
@@ -107,6 +108,7 @@ export function handleAuthSubmit(e: { preventDefault(): void }) {
 }
 
 export function switchTab(tabName: string, btnEl: HTMLElement) {
+  setGameTabActive(tabName === "game");
   closeRecentResults();
   document.querySelectorAll(".tab-view").forEach((v) => v.classList.remove("active"));
   document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
