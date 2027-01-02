@@ -5,6 +5,14 @@ let gameTabActive = true;
 let backgroundAudio: HTMLAudioElement | null = null;
 let flyingAudio: HTMLAudioElement | null = null;
 let crashAudio: HTMLAudioElement | null = null;
+let unlockListenerAttached = false;
+
+function unlockBackgroundPlayback() {
+  window.removeEventListener("pointerdown", unlockBackgroundPlayback);
+  window.removeEventListener("keydown", unlockBackgroundPlayback);
+  unlockListenerAttached = false;
+  syncBackgroundMusic();
+}
 
 export function initAudio() {
   if (typeof window === "undefined") return;
@@ -21,6 +29,11 @@ export function initAudio() {
   if (!crashAudio) {
     crashAudio = new Audio("/audio/crash.mp3");
     crashAudio.preload = "auto";
+  }
+  if (!unlockListenerAttached) {
+    window.addEventListener("pointerdown", unlockBackgroundPlayback);
+    window.addEventListener("keydown", unlockBackgroundPlayback);
+    unlockListenerAttached = true;
   }
 }
 
