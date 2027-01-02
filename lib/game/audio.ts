@@ -1,6 +1,7 @@
 import { $ } from "./dom";
 
 let soundEnabled = true;
+let audioCtx: AudioContext | null = null;
 let gameTabActive = true;
 let backgroundAudio: HTMLAudioElement | null = null;
 let flyingAudio: HTMLAudioElement | null = null;
@@ -16,6 +17,10 @@ function unlockBackgroundPlayback() {
 
 export function initAudio() {
   if (typeof window === "undefined") return;
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    audioCtx = new AudioContextClass();
+  }
   if (!backgroundAudio) {
     backgroundAudio = new Audio("/audio/aviatorNovaBackground.mp3");
     backgroundAudio.loop = true;
@@ -72,6 +77,20 @@ export function playCrashSound() {
   crashAudio.pause();
   crashAudio.currentTime = 0;
   void crashAudio.play().catch(() => {});
+}
+
+export function playTone(freq: number, type: OscillatorType, duration: number, vol = 0.08) {
+  if (!soundEnabled || !audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
 }
 
 export function syncSoundUI() {
