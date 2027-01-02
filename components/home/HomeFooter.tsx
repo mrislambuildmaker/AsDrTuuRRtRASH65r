@@ -1,18 +1,15 @@
-import Link from "next/link";
+import type { SheetName } from "./HomeSheet";
 import styles from "./home.module.css";
 
-export default function HomeFooter() {
+export default function HomeFooter({ onOpen }: { onOpen: (name: SheetName) => void }) {
   return (
     <footer className={styles.footer}>
-      <div className={styles.logo}>✈ AVIATOR</div>
       <nav>
-        <Link href="/">Play</Link>
-        <a href="#how">How to play</a>
-        <a href="#facts">What you should know</a>
-        <a href="#faq">Questions</a>
-        <a href="#top">Back to top</a>
+        <button onClick={() => onOpen("how")}>How to play</button>
+        <button onClick={() => onOpen("facts")}>Facts</button>
+        <button onClick={() => onOpen("faq")}>Questions</button>
       </nav>
-      <p>A free demo game. Play for fun.</p>
+      <p>Free demo. No deposit. No cash value.</p>
     </footer>
   );
 }

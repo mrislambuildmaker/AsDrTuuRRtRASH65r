@@ -1,24 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./home.module.css";
 
-const WAVES = [
-  { color: "0, 191, 255", base: 0.6, speed: 0.9 },
-  { color: "255, 77, 166", base: 0.68, speed: 0.7 },
-  { color: "250, 204, 21", base: 0.76, speed: 0.55 },
-  { color: "57, 255, 20", base: 0.85, speed: 0.4 },
-];
+const WAVES = ["0, 191, 255", "255, 77, 166", "250, 204, 21", "57, 255, 20"];
+const color = (v: number) => (v < 2 ? "#00BFFF" : v < 5 ? "#39FF14" : v < 10 ? "#FACC15" : "#FFD700");
+const randomCrash = () => Math.min(15, Math.max(1.1, 0.97 / (1 - Math.random())));
 
 export default function HomeHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const multiRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
+  const [results, setResults] = useState([1.45, 3.12, 1.08, 12.4, 2.05, 1.88]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let mode: "wait" | "fly" | "gone" = "wait";
+    let since = performance.now();
+    let end = randomCrash();
     let frame = 0;
 
     const draw = (now: number) => {
@@ -31,39 +32,66 @@ export default function HomeHero() {
       }
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      const time = still ? 0 : now / 1000;
+      const time = now / 1000;
+      let elapsed = (now - since) / 1000;
 
-      WAVES.forEach(({ color, base, speed }, i) => {
+      // turning light rays from the take-off corner
+      ctx.fillStyle = "rgba(148, 163, 184, 0.05)";
+      for (let i = 0; i < 14; i++) {
+        const a = -((i * 0.16 + time * 0.08) % 2.24) + 0.3;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        ctx.arc(0, h, w + h, a - 0.04, a + 0.04);
+        ctx.fill();
+      }
+      WAVES.forEach((rgb, i) => {
         ctx.beginPath();
         for (let x = 0; x <= w + 8; x += 8) {
-          const y = h * base + Math.sin(x * 0.012 - time * speed + i * 1.7) * 24;
+          const y = h * (0.68 + i * 0.08) + Math.sin(x * 0.014 - time * (mode === "fly" ? 2.2 : 0.7) + i * 1.7) * h * 0.04;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(${color}, 0.55)`;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = `rgba(${rgb}, 0.45)`;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.lineTo(w, h);
         ctx.lineTo(0, h);
-        ctx.fillStyle = `rgba(${color}, 0.1)`;
+        ctx.fillStyle = `rgba(${rgb}, 0.07)`;
         ctx.fill();
       });
 
-      const progress = still ? 0.6 : (time % 6) / 6;
-      const px = 16 + progress * (w - 76);
-      const py = h - 30 - Math.pow(progress, 1.5) * h * 0.42;
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.quadraticCurveTo(px * 0.6, h, px, py);
-      ctx.strokeStyle = "#e50539";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      ctx.fillStyle = "#fff";
-      ctx.font = "36px sans-serif";
-      ctx.fillText("✈", px - 8, py + 10);
-      if (multiRef.current) multiRef.current.textContent = `${(1 + progress * progress * 4).toFixed(2)}x`;
+      let value = 1;
+      if (mode === "wait" && elapsed > 3) { mode = "fly"; since = now; end = randomCrash(); elapsed = 0; }
+      if (mode === "fly") {
+        value = Math.min(end, Math.exp(0.24 * elapsed));
+        const p = Math.min(1, elapsed / 4.5);
+        const px = p * (w - 56);
+        const py = h - 14 - Math.pow(p, 1.5) * h * 0.5 + (p === 1 ? Math.sin(time * 3) * 6 : 0);
+        const path = () => { ctx.beginPath(); ctx.moveTo(0, h); ctx.quadraticCurveTo(px * 0.6, h, px, py); };
+        path();
+        ctx.lineTo(px, h);
+        ctx.fillStyle = "rgba(229, 5, 57, 0.3)";
+        ctx.fill();
+        path();
+        ctx.strokeStyle = "#e50539";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.font = "40px sans-serif";
+        ctx.fillText("✈", px - 10, py + 12);
+        if (value >= end) { mode = "gone"; since = now; const done = end; setResults((r) => [done, ...r].slice(0, 6)); }
+      } else if (mode === "gone") {
+        value = end;
+        if (elapsed > 2) { mode = "wait"; since = now; }
+      }
 
-      if (!still) frame = requestAnimationFrame(draw);
+      // refs can be cleared just before this loop is cancelled
+      if (multiRef.current && labelRef.current) {
+        multiRef.current.textContent = `${value.toFixed(2)}x`;
+        multiRef.current.style.color = mode === "gone" ? "#e50539" : mode === "fly" ? color(value) : "#fff";
+        labelRef.current.textContent = mode === "wait" ? "Next demo round" : mode === "fly" ? "Demo flight" : "Flew away";
+      }
+      frame = requestAnimationFrame(draw);
     };
 
     frame = requestAnimationFrame(draw);
@@ -71,14 +99,18 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <section className={styles.hero} id="top">
-      <canvas ref={canvasRef} aria-hidden="true" />
-      <div className={styles.heroText}>
-        <h1>Cash out before it flies away</h1>
-        <div ref={multiRef} className={styles.multi}>1.00x</div>
-        <p>Demo animation</p>
+    <>
+      <div className={styles.results} aria-label="Demo results">
+        {results.map((v, i) => <span key={i} style={{ color: color(v) }}>{v.toFixed(2)}x</span>)}
       </div>
-      <Link href="/" className={styles.playBig}>Play free demo</Link>
-    </section>
+      <section className={styles.stage}>
+        <canvas ref={canvasRef} aria-hidden="true" />
+        <div className={styles.readout}>
+          <div ref={labelRef} className={styles.label}>Next demo round</div>
+          <div ref={multiRef} className={styles.multi}>1.00x</div>
+        </div>
+      </section>
+      <Link href="/" className={styles.playBig}>PLAY FREE DEMO</Link>
+    </>
   );
 }
