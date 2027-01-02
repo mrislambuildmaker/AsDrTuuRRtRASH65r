@@ -1,3 +1,4 @@
+import { loadSettings } from "../profileStore";
 import { $, input } from "./dom";
 import { closeRecentResults, renderFullHistory } from "./history";
 import { resizeCanvas } from "./stage";
@@ -47,6 +48,7 @@ const modalContents: Record<string, string> = {
 };
 
 export function showToast(text: string) {
+  if (loadSettings().quiet) return; // Do Not Disturb, set on the profile page
   const toast = document.createElement("div");
   toast.className = "toast";
   toast.textContent = text;
