@@ -1,4 +1,4 @@
-import { playTone, syncSoundUI } from "./audio";
+import { playCrashSound, playFlyingSound, setGameTabActive, syncSoundUI } from "./audio";
 import { applyAutoStrategy, queueAutoBetForRound } from "./autobet";
 import { $ } from "./dom";
 import { closeRecentResults, recordLog, renderHistory } from "./history";
@@ -47,7 +47,7 @@ function startFlight() {
   game.crashPoint = generateCrashPoint();
   $("statusLabel").textContent = "";
   $("progressTrack").style.display = "none";
-  playTone(220, "sawtooth", 0.25, 0.05);
+  playFlyingSound();
   game.panels.forEach((p, idx) => {
     if (p.state === "queued") p.state = "active";
     updatePanelUI(idx);
@@ -62,7 +62,7 @@ function triggerCrash() {
   $("multiplierDisplay").classList.add("crashed");
   $("statusLabel").textContent = "FLEW AWAY!";
   $("statusLabel").classList.add("flew");
-  playTone(110, "sawtooth", 0.45, 0.12);
+  playCrashSound();
   game.history.unshift(game.crashPoint);
   renderHistory();
   game.panels.forEach((p, idx) => {
@@ -118,6 +118,7 @@ export function startGame() {
   $<HTMLButtonElement>("flightClaimBtn").disabled = true;
   onResize();
   syncSoundUI();
+  setGameTabActive(true);
   renderHistory();
   updatePointsDisplay();
   startWaiting();
