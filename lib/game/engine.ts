@@ -1,3 +1,4 @@
+import { loadRewards } from "../rewardStore";
 import { playCrashSound, playFlyingSound, setGameTabActive, syncSoundUI } from "./audio";
 import { applyAutoStrategy, queueAutoBetForRound } from "./autobet";
 import { $ } from "./dom";
@@ -100,6 +101,7 @@ function tick(now: number) {
 
 export function startGame() {
   resetState();
+  game.points += loadRewards().bonus;
   let frame = 0;
   const loop = (now: number) => {
     tick(now);

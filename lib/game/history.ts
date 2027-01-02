@@ -1,3 +1,4 @@
+import { addWagered } from "../rewardStore";
 import { getMultiTier } from "./colors";
 import { $ } from "./dom";
 import { game } from "./state";
@@ -50,6 +51,7 @@ export function recordLog(stake: number, multi: number, won: boolean, result: nu
   const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   game.myLogs.unshift({ time, stake, multi, won, result });
   game.roundsPlayed++;
+  addWagered(stake);
   $("statRounds").textContent = String(game.roundsPlayed);
   if (won && multi > game.bestMulti) {
     game.bestMulti = multi;
