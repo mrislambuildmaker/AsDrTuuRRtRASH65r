@@ -1,6 +1,5 @@
 body:has(.page) { padding-bottom: 0; }
 .page { width: 100%; max-width: 520px; min-height: 100dvh; padding: 12px 14px 24px; }
-.page[data-light="true"] { --bg-dark: #f2f4f7; --bg-card: #ffffff; --bg-panel: #e9ecf1; --border-color: #d5dae2; --text-main: #141821; --text-muted: #5d6676; background: var(--bg-dark); color: var(--text-main); }
 .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .top a { color: var(--text-muted); text-decoration: none; font-weight: 700; font-size: 0.86rem; }
 .top h1 { font-size: 1.05rem; }
@@ -12,19 +11,10 @@ body:has(.page) { padding-bottom: 0; }
 span.label { cursor: default; }
 .arrow { width: 28px; height: 28px; border: 0; border-radius: 7px; background: var(--bg-panel); color: var(--text-muted); font-size: 1.2rem; font-weight: 700; cursor: pointer; }
 .arrow[data-open="true"] { transform: rotate(90deg); }
-.badge { padding: 1px 8px; border-radius: 8px; background: var(--accent-red); color: #fff; font-size: 0.72rem; font-weight: 800; }
 .value { color: var(--text-muted); font-size: 0.84rem; }
 .panel { padding: 0 0 12px 31px; color: var(--text-muted); font-size: 0.82rem; }
 .auth { display: block; margin-top: 8px; }
 .auth a { color: var(--accent-red); font-weight: 700; text-decoration: none; }
-.switch { width: 48px; height: 26px; padding: 3px; border: 0; border-radius: 20px; background: var(--bg-panel); cursor: pointer; }
-.switch::after { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--text-muted); transition: transform 0.15s; }
-.switch[aria-checked="true"] { background: var(--accent-green); }
-.switch[aria-checked="true"]::after { background: #fff; transform: translateX(22px); }
-.themes { display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: var(--bg-dark); }
-.themes button { display: flex; padding: 7px 11px; border: 0; border-radius: 8px; background: none; color: var(--text-muted); cursor: pointer; }
-.themes button[aria-pressed="true"] { background: var(--bg-panel); color: var(--text-main); }
-.themes svg { width: 16px; height: 16px; }
 .invite { display: flex; align-items: center; gap: 12px; padding: 14px; }
 .inviteArt { display: flex; color: var(--accent-red); }
 .inviteArt svg { width: 48px; height: 48px; }
