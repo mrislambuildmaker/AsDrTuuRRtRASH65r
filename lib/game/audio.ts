@@ -22,17 +22,17 @@ export function initAudio() {
     audioCtx = new AudioContextClass();
   }
   if (!backgroundAudio) {
-    backgroundAudio = new Audio("/audio/aviatorNovaBackground.mp3");
+    backgroundAudio = new Audio("/AsDrTuuRRtRASH65r/audio/aviatorNovaBackground.mp3");
     backgroundAudio.loop = true;
     backgroundAudio.preload = "auto";
     backgroundAudio.volume = 0.35;
   }
   if (!flyingAudio) {
-    flyingAudio = new Audio("/audio/flying.mp3");
+    flyingAudio = new Audio("/AsDrTuuRRtRASH65r/audio/flying.mp3");
     flyingAudio.preload = "auto";
   }
   if (!crashAudio) {
-    crashAudio = new Audio("/audio/crash.mp3");
+    crashAudio = new Audio("/AsDrTuuRRtRASH65r/audio/crash.mp3");
     crashAudio.preload = "auto";
   }
   if (!unlockListenerAttached) {
