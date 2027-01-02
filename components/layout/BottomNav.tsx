@@ -1,11 +1,12 @@
 "use client";
 
-import { switchTab } from "@/lib/game/ui";
+import { useRouter } from "next/navigation";
 
 export default function BottomNav() {
+  const router = useRouter();
   return (
     <nav className="bottom-nav">
-    <button onClick={(e) => switchTab("game", e.currentTarget)} className="nav-item active">
+    <button onClick={() => router.push("/")} className="nav-item active">
         <span className="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
@@ -13,7 +14,7 @@ export default function BottomNav() {
         </span>
         <span>Game</span>
     </button>
-    <button onClick={(e) => switchTab("rewards", e.currentTarget)} className="nav-item">
+    <button onClick={() => router.push("/UserReward")} className="nav-item">
         <span className="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="8" width="18" height="4" rx="1"/>
@@ -31,7 +32,7 @@ export default function BottomNav() {
         </span>
         <span>Wallets</span>
     </button>
-    <button onClick={(e) => switchTab("profile", e.currentTarget)} className="nav-item">
+    <button onClick={() => router.push("/UserProfile")} className="nav-item">
         <span className="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="8" r="4"/>

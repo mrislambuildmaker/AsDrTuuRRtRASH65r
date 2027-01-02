@@ -2,17 +2,13 @@
 
 import { useEffect } from "react";
 import { startGame } from "@/lib/game/engine";
+import { openAuthModal } from "@/lib/game/ui";
 
 export default function GameRuntime() {
   useEffect(() => {
     const stop = startGame();
-    // Opened from the home page footer, e.g. /?open=history
-    const open = new URLSearchParams(window.location.search).get("open");
-    if (open) {
-      Array.from(document.querySelectorAll<HTMLButtonElement>(".bottom-nav .nav-item"))
-        .find((item) => item.textContent?.trim().toLowerCase().replace(/\s/g, "") === open)
-        ?.click();
-    }
+    // The profile page links here with /?open=login
+    if (new URLSearchParams(window.location.search).get("open") === "login") openAuthModal("login");
     return stop;
   }, []);
   return null;

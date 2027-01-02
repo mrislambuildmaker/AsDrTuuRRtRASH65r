@@ -23,7 +23,7 @@ export default function ProfileScreen() {
       <section className={styles.card}>
         <ProfileRow icon="earn" label="Refer and Earn" {...row("earn")} info="Invite rewards are not available yet. You can already share the game with the link below." />
         <ProfileRow icon="settings" label="Settings" {...row("settings")} info="Accounts are a preview for now.">
-          <span className={styles.auth}><Link href="/?open=profile">Login / Sign Up</Link></span>
+          <span className={styles.auth}><Link href="/?open=login">Login / Sign Up</Link></span>
         </ProfileRow>
         <ProfileRow icon="language" label="Language" {...row("language")} extra={<span className={styles.value}>English</span>} info="Only English is available right now." />
         <ProfileRow icon="support" label="Live Support" {...row("support")} info="Live support is not connected yet." />
