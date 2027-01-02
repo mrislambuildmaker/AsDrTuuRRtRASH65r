@@ -18,11 +18,11 @@ export default function HomeScreen() {
         <HomeHero />
         <ol className={styles.steps}>
           {STEPS.map(([n, label]) => (
-            <li key={n}><b>{n}</b>{label}</li>
+            <li key={n} onClick={() => setSheet("how")}><b>{n}</b>{label}</li>
           ))}
         </ol>
       </main>
-      <HomeFooter onOpen={setSheet} />
+      <HomeFooter />
       {sheet && <HomeSheet name={sheet} onSelect={setSheet} onClose={() => setSheet(null)} />}
     </div>
   );
