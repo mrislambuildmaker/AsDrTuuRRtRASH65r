@@ -22,3 +22,15 @@ span.label { cursor: default; }
 .link { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 4px 4px 4px 10px; border: 1px solid var(--border-color); border-radius: 9px; }
 .link span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #28a745; font-size: 0.78rem; user-select: text; }
 .link button { padding: 7px 14px; border: 0; border-radius: 7px; background: var(--bg-panel); color: var(--text-main); font-weight: 700; cursor: pointer; }
+.hero { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 9px; margin: 0 -14px 14px; padding: 30px 14px 20px; background: radial-gradient(circle at 50% 110%, #b5082f, #4a0a24 38%, #151021 70%, #0b0e14); }
+.hero h2 { position: relative; font-size: 1.05rem; color: #fff; }
+.avatar { position: relative; width: 78px; height: 78px; display: grid; place-items: center; border-radius: 50%; background: #2b3140; color: #fff; }
+.avatar svg { width: 46px; height: 46px; }
+.level { position: relative; display: flex; align-items: center; gap: 9px; padding: 6px 20px; border-radius: 30px; border: 1px solid var(--border-color); background: #151921; color: #fff; font-size: 0.86rem; font-weight: 600; }
+.level i { width: 11px; height: 11px; transform: rotate(45deg); background: linear-gradient(135deg, #f8fafc, #64748b); }
+.chip { position: absolute; animation: float 5s ease-in-out infinite alternate; }
+.chipTop { width: 62px; left: 13%; top: -18px; rotate: -22deg; }
+.chipLeft { width: 108px; left: -24px; bottom: -34px; opacity: 0.75; filter: blur(2px); animation-delay: -2s; }
+.chipRight { width: 84px; right: -26px; top: 34%; rotate: 18deg; animation-delay: -3.5s; }
+@keyframes float { to { transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .chip { animation: none; } }

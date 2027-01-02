@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import ProfileHero from "./ProfileHero";
 import InviteCard from "./InviteCard";
 import ProfileRow from "./ProfileRow";
 import styles from "./profile.module.css";
@@ -16,6 +17,8 @@ export default function ProfileScreen() {
         <Link href="/">← Game</Link>
         <h1>My Profile</h1>
       </div>
+
+      <ProfileHero />
 
       <section className={styles.card}>
         <ProfileRow icon="earn" label="Refer and Earn" {...row("earn")} info="Invite rewards are not available yet. You can already share the game with the link below." />
