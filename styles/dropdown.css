@@ -24,7 +24,7 @@
             padding: var(--menu-item-pad-y) var(--menu-item-pad-x);
             min-height: var(--menu-btn-size);
             text-align: left;
-            font-size: var(--menu-item-font);
+            font-size: calc(var(--menu-item-font) * 0.85);
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -42,13 +42,13 @@
 
         .menu-item-copy strong {
             color: inherit;
-            font-size: var(--menu-item-font);
+            font-size: calc(var(--menu-item-font) * 0.85);
             line-height: 1.15;
         }
 
         .menu-item-copy small {
             color: var(--text-muted);
-            font-size: calc(10px * var(--ui-scale));
+            font-size: calc(9px * var(--ui-scale));
             font-weight: 500;
             line-height: 1.2;
         }
